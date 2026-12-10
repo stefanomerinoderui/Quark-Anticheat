@@ -264,9 +264,10 @@ the SDK copy in the RecoilEngine submodule is synced from `sdk/`.
 - **End-to-end client↔server test**: current validation (`docs/vm_test_environment.md`)
   covers a single protected process against local attack tools; a real two-instance
   client/server game connection hasn't been tested yet.
-- **Engine policy for `bpf_lsm_active`**: the SDK exposes it (§3), but the RecoilEngine
-  integration still only checks `quark_sdk_is_active()` when deciding whether a
-  protected match can start.
+- **Server-visible `bpf_lsm_active`**: the mock game (`game_target/game.c`) and the
+  RecoilEngine fork (`e5017dbf0`, `rts/System/Main.cpp`) refuse to start without the
+  daemon or when it is `0`. The engine still only reports `quark_sdk_is_active()` to
+  the server of a protected match.
 - **`process_vm_readv`/`writev`**: answered by reading the code rather than a new hook.
   Both syscalls go through `mm_access()` → `ptrace_may_access(PTRACE_MODE_ATTACH_REALCREDS)`,
   so the §1.1 kretprobe already blocks them. Confirmed live on the VM: `EPERM`, plus
