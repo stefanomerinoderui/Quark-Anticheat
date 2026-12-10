@@ -24,7 +24,25 @@ Acceso: `ssh quark` (usuario `quark`) y `ssh quark-root` (root).
 
 ## Quark Anticheat
 
-Instalado en `/opt/quark-anticheat` con `tooling/install.sh` (compilar antes con `make daemon && make kernel-testing`). El script avisa si BPF-LSM no está activo; en esta VM sí lo está (`bpf` figura en `/sys/kernel/security/lsm`). La clave de firma de pruebas existe solo en la VM; no copiar de vuelta `kernel/quark_pubkey.h` al repo.
+Instalado con los paquetes `quark-anticheat-daemon` y `quark-anticheat-dkms`, compilados en la VM (2026-12-10). DKMS recompila el módulo en cada actualización del kernel y genera la clave de firma de la máquina en `/etc/quark-anticheat/`. BPF-LSM está activo (`bpf` figura en `/sys/kernel/security/lsm`).
+
+El módulo de los paquetes es de release y se niega a proteger procesos dentro de una VM, así que **no sirven los paquetes publicados**. Para la VM se compilan cambiando `dkms.conf` al target `testing`:
+
+```bash
+# en el host
+ssh quark 'bash -c "rm -rf ~/quark-pkg && mkdir ~/quark-pkg"'
+git archive HEAD -- . ':!docs' | ssh quark 'tar -x -C quark-pkg'
+# en la VM
+cd ~/quark-pkg
+sed -i 's/^MAKE\[0\]="make KDIR=/MAKE[0]="make testing KDIR=/' packaging/dkms/dkms.conf
+git init -q && git add -A && git commit -qm "VM build"   # build-packages.sh empaqueta HEAD
+packaging/arch/build-packages.sh
+sudo pacman -U packaging/arch/out/quark-anticheat-{daemon,dkms}-*.pkg.tar.zst
+sudo modprobe quark_kernel
+sudo systemctl enable --now quark.socket
+```
+
+La instalación manual anterior (`tooling/install.sh`) quedó respaldada en `/root/quark-manual-install.bak`. No usar ambas a la vez: las unidades de `/etc/systemd/system` tapan las del paquete.
 
 - Ruta: `~/Projects/Quark-Anticheat` (copia sin `.git`, enviada desde el host con `git archive HEAD | ssh quark tar -x -C Projects/Quark-Anticheat`). La clave se genera en la VM con `tooling/keys/generate-testing-key.sh` antes de compilar.
 - Userspace: `make` compila el demonio, el cliente, el juego de prueba y el cheat.
