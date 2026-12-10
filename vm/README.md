@@ -87,4 +87,3 @@ Nota: los launchers `*-Quark` usan el binario de `~/RecoilEngine`, que enlaza el
 
 - Corregir el script faltante de las IA BARb.
 - Investigar el cuelgue de `run_test.sh`.
-- Actualizar el puntero del submódulo `RecoilEngine` al commit `e5017dbf0`.

@@ -43,3 +43,7 @@ Sesión de terminal local, sin enlace compartible.
 ## 2026-12-10 — agent:claude-sonnet-5-5 — PR de protección al arranque y actualización de la VM
 Sesión de terminal local, sin enlace compartible.
 1. **Abrir un PR a `main` y actualizar la VM, restaurada a un estado anterior.** Resultado: PR #8 desde `feature/gameStartProtection`, con `main` mergeado. En la VM se compiló e instaló Quark (módulo de pruebas) y se recompiló RecoilEngine con la SDK actual. Verificado en la VM: el juego de prueba arranca con BPF-LSM activo, el cheat como root recibe `Permission denied`, y el motor queda protegido por el módulo.
+
+## 2026-12-10 — agent:claude-sonnet-5-5 — submódulo RecoilEngine con la SDK actual
+Sesión de terminal local, sin enlace compartible.
+1. **Actualizar RecoilEngine para que use la SDK nueva (tras el merge del PR #8).** Resultado: puntero del submódulo de `29e5b0b` a `e5017dbf0` del fork, cuyos `quark_sdk.c` y `quark_sdk.h` son idénticos a `sdk/` en `main@804ac70`. Ese commit además hace que el motor se niegue a arrancar sin protección completa.
