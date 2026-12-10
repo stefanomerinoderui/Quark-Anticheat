@@ -21,8 +21,8 @@ echo -e "${GREEN}Compilation successful.${NC}\n"
 
 # 2. Make sure no daemon is reachable. Socket activation (quark.socket) would
 # start one on connect, so this test cannot run while the socket unit is active.
-if [ -S /tmp/quark.sock ]; then
-    echo -e "${RED}Error: /tmp/quark.sock exists, so a Quark daemon is reachable.${NC}"
+if [ -S /run/quark/quark.sock ]; then
+    echo -e "${RED}Error: /run/quark/quark.sock exists, so a Quark daemon is reachable.${NC}"
     echo "Stop it first (e.g. 'sudo systemctl stop quark.socket quark.service')."
     exit 1
 fi
