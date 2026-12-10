@@ -36,10 +36,10 @@ Instalado en `/opt/quark-anticheat` con `tooling/install.sh` (compilar antes con
 ## RecoilEngine (contenido antiguo, de la VM anterior)
 
 - Ruta: `~/RecoilEngine`. Contiene la compilación anterior con el SDK de Quark enlazado (`build/spring`, `build/spring-headless`).
-- Versión: `spring` reporta `2026.07.01-41-g29e5b0b HEAD`.
+- Versión: `spring` reporta `2026.07.01-41-g29e5b0b HEAD`, con los cambios del commit `e5017dbf0` del fork copiados encima (sin commit en la VM).
 - SDK: la copia en `rts/System/QuarkAnticheat/` hay que actualizarla cuando cambia `sdk/` (copiar `quark_sdk.c` y `quark_sdk.h`) y recompilar con `make -C build -j4 engine-legacy`. La copia anterior quedó en `~/quark-sdk.old/`.
 - Si CMake falla con `no such file or directory` al reconfigurar, es porque no existe `/usr/bin/gmake`: ejecutar `cmake -DCMAKE_MAKE_PROGRAM=/usr/bin/make build`.
-- El motor se conecta al demonio y queda protegido, pero **no** se niega a arrancar si el demonio falta.
+- El motor se niega a arrancar si el demonio no está disponible (probado) o si BPF-LSM no está activo (no probado: requiere reiniciar sin `bpf`). El mensaje sale por stderr, así que desde un launcher `.desktop` no se ve.
 - Contenido: `build/maps` (Techno Lands), `build/packages`, `build/rapid`. La partida carga y entra en juego, pero las dos IA fallan al iniciar (`AI script: 'script/dev/init.as' is missing!`) y la partida termina enseguida.
 - Archivo de partida: `build/skirmish_2ai.txt` (2 IA BARb, mapa Techno Lands).
 
@@ -69,4 +69,4 @@ Nota: los launchers `*-Quark` usan el binario de `~/RecoilEngine`, que enlaza el
 
 - Corregir el script faltante de las IA BARb.
 - Investigar el cuelgue de `run_test.sh`.
-- Subir el SDK actualizado al submódulo `RecoilEngine` y hacer que el motor exija el demonio y BPF-LSM.
+- Actualizar el puntero del submódulo `RecoilEngine` al commit `e5017dbf0`.
