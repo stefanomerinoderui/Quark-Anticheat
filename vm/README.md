@@ -6,8 +6,8 @@ Acceso: `ssh quark` (usuario `quark`) y `ssh quark-root` (root).
 
 ## Sistema
 
-- CachyOS, kernel `7.3.1-1-cachyos` (el módulo debe compilarse contra estos headers: `linux-cachyos-headers 7.3.1-1`).
-- 4 CPU, 7.7 GiB RAM, disco `/` de 26 GiB (quedan ~6 GiB libres tras instalar RecoilEngine; vigilar).
+- CachyOS, kernel `7.3.7-2-cachyos` (el módulo debe compilarse contra estos headers: `linux-cachyos-headers 7.3.7-2`). Al 2026-12-10.
+- 4 CPU, 7.7 GiB RAM, disco `/` de 56 GiB (35 GiB libres).
 - Kernel compilado con clang: `CONFIG_CC_IS_CLANG=y`. `kprobes` habilitado. Firma de módulos opcional (no forzada).
 
 ## Herramientas instaladas
@@ -26,7 +26,7 @@ Acceso: `ssh quark` (usuario `quark`) y `ssh quark-root` (root).
 
 Instalado en `/opt/quark-anticheat` con `tooling/install.sh` (compilar antes con `make daemon && make kernel-testing`). El script avisa si BPF-LSM no está activo; en esta VM sí lo está (`bpf` figura en `/sys/kernel/security/lsm`). La clave de firma de pruebas existe solo en la VM; no copiar de vuelta `kernel/quark_pubkey.h` al repo.
 
-- Ruta: `~/Projects/Quark-Anticheat` (copia sincronizada desde el host con `rsync`, sin `target/`, `*.ko` ni `*.o`).
+- Ruta: `~/Projects/Quark-Anticheat` (copia sin `.git`, enviada desde el host con `git archive HEAD | ssh quark tar -x -C Projects/Quark-Anticheat`). La clave se genera en la VM con `tooling/keys/generate-testing-key.sh` antes de compilar.
 - Userspace: `make` compila el demonio, el cliente, el juego de prueba y el cheat.
 - Módulo de kernel: `make -C kernel` (el Makefile añade `LLVM=1` si el kernel fue compilado con clang). Se compila en la VM, nunca se copia un `.ko` del host, porque el kernel del host es distinto.
 - Pruebas:
@@ -36,8 +36,11 @@ Instalado en `/opt/quark-anticheat` con `tooling/install.sh` (compilar antes con
 ## RecoilEngine (contenido antiguo, de la VM anterior)
 
 - Ruta: `~/RecoilEngine`. Contiene la compilación anterior con el SDK de Quark enlazado (`build/spring`, `build/spring-headless`).
-- Versión: `spring-headless` reporta `2026.07.01-38-g9b4be36 master`.
-- Contenido: `build/maps` (Techno Lands), `build/packages`, `build/rapid`. El juego BAR completo no se ha verificado todavía; la prueba real es lanzar la partida.
+- Versión: `spring` reporta `2026.07.01-41-g29e5b0b HEAD`.
+- SDK: la copia en `rts/System/QuarkAnticheat/` hay que actualizarla cuando cambia `sdk/` (copiar `quark_sdk.c` y `quark_sdk.h`) y recompilar con `make -C build -j4 engine-legacy`. La copia anterior quedó en `~/quark-sdk.old/`.
+- Si CMake falla con `no such file or directory` al reconfigurar, es porque no existe `/usr/bin/gmake`: ejecutar `cmake -DCMAKE_MAKE_PROGRAM=/usr/bin/make build`.
+- El motor se conecta al demonio y queda protegido, pero **no** se niega a arrancar si el demonio falta.
+- Contenido: `build/maps` (Techno Lands), `build/packages`, `build/rapid`. La partida carga y entra en juego, pero las dos IA fallan al iniciar (`AI script: 'script/dev/init.as' is missing!`) y la partida termina enseguida.
 - Archivo de partida: `build/skirmish_2ai.txt` (2 IA BARb, mapa Techno Lands).
 
 Compilación nueva que hicimos en la VM (independiente de la anterior):
@@ -60,10 +63,10 @@ Archivos fuente en `vm/`. Copias en `/home/quark/Desktop/`:
 
 Los `Exec` usan `SPRING_DATADIR=/home/quark/RecoilEngine/build:/home/quark/RecoilEngine/cont`.
 
-Nota: los launchers `*-Quark` dicen que el binario está "patched with the Quark Anticheat SDK". El binario de `~/RecoilEngine` sí enlaza el SDK (imprime `[QUARK-SDK] connection to daemon failed` sin demonio). La versión del SDK en `RecoilEngine` (commit `29e5b0b`, "version-attestation") no coincide con `sdk/` del repo host; comparar antes de usar.
+Nota: los launchers `*-Quark` usan el binario de `~/RecoilEngine`, que enlaza el SDK de Quark.
 
 ## Pendiente
 
-- Lanzar la partida BAR desde el launcher y confirmar que carga el juego completo.
+- Corregir el script faltante de las IA BARb.
 - Investigar el cuelgue de `run_test.sh`.
-- Comparar el SDK de la VM con el del host.
+- Subir el SDK actualizado al submódulo `RecoilEngine` y hacer que el motor exija el demonio y BPF-LSM.
