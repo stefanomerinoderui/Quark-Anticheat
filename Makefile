@@ -26,7 +26,7 @@ QUARK_CLI_DEFS = -DQUARK_SIGNING_KEY_PATH='"$(QUARK_SIGNING_KEY_PATH)"'
 endif
 
 
-.PHONY: all daemon sdk vmlinux game cheat kernel kernel-testing clean lint compile_commands.json kernel/compile_flags.txt
+.PHONY: all daemon sdk vmlinux game cheat kernel kernel-testing clean lint compile_commands.json kernel/compile_flags.txt test-attest attest-demo
 
 all: daemon sdk game cheat
 
@@ -55,9 +55,9 @@ $(BPF_VMLINUX):
 
 # quark_cli signs every protect/unprotect request with the testing private key
 # (tooling/keys/generate-testing-key.sh) -- needs OpenSSL's libcrypto.
-$(DAEMON_DIR)/quark_cli: $(DAEMON_DIR)/quark_cli.c
+$(DAEMON_DIR)/quark_cli: $(DAEMON_DIR)/quark_cli.c $(SDK_DIR)/quark_attest_sign.c $(SDK_DIR)/quark_attest_sign.h $(SDK_DIR)/quark_attest.h
 	@echo "=== Compiling Quark Netlink CLI Client (C) ==="
-	$(CC) $(CFLAGS) $(QUARK_CLI_DEFS) $(LDFLAGS) $(DAEMON_DIR)/quark_cli.c -o $(DAEMON_DIR)/quark_cli -lcrypto
+	$(CC) $(CFLAGS) $(QUARK_CLI_DEFS) -I$(SDK_DIR) $(LDFLAGS) $(DAEMON_DIR)/quark_cli.c $(SDK_DIR)/quark_attest_sign.c -o $(DAEMON_DIR)/quark_cli -lcrypto
 
 game: $(GAME_DIR)/game.c $(SDK_DIR)/quark_sdk.c
 	@echo "=== Compiling Game & SDK (C) ==="
@@ -99,7 +99,12 @@ lint: compile_commands.json
 	clang-tidy $(SDK_DIR)/quark_sdk.c -- -I$(SDK_DIR)
 	clang-tidy $(GAME_DIR)/game.c -- -I$(SDK_DIR)
 	clang-tidy $(CHEAT_DIR)/cheat.c --
-	clang-tidy $(DAEMON_DIR)/quark_cli.c --
+	clang-tidy $(DAEMON_DIR)/quark_cli.c -- -I$(SDK_DIR)
+	clang-tidy $(SDK_DIR)/quark_attest_sign.c -- -I$(SDK_DIR)
+	clang-tidy $(SDK_DIR)/quark_server.c -- -I$(SDK_DIR)
+	clang-tidy tests/attest/test_attest.c -- -I$(SDK_DIR)
+	clang-tidy $(ATTEST_DEMO_DIR)/quark_attest_server.c -- -I$(SDK_DIR)
+	clang-tidy $(ATTEST_DEMO_DIR)/quark_attest_client.c -- -I$(SDK_DIR)
 	@echo "=== Linting Kernel Module ==="
 	clang-tidy kernel/quark_kernel.c
 
@@ -124,6 +129,25 @@ kernel-testing: kernel/quark_cli_hash.h
 	@echo "=== Compiling Quark Kernel Module (testing, VM check bypassed) ==="
 	make -C kernel testing
 
+# Attestation challenge (sdk/quark_attest.h): signer + server verifier unit
+# tests. Need only libcrypto -- no kernel module, daemon or root.
+ATTEST_TEST = tests/attest/test_attest
+test-attest: $(ATTEST_TEST)
+	./$(ATTEST_TEST)
+
+$(ATTEST_TEST): tests/attest/test_attest.c $(SDK_DIR)/quark_attest_sign.c $(SDK_DIR)/quark_server.c $(SDK_DIR)/quark_attest.h $(SDK_DIR)/quark_attest_sign.h $(SDK_DIR)/quark_server.h
+	$(CC) $(CFLAGS) -I$(SDK_DIR) $(LDFLAGS) tests/attest/test_attest.c $(SDK_DIR)/quark_attest_sign.c $(SDK_DIR)/quark_server.c -o $@ -lcrypto
+
+# Demo game server/client for the attestation challenge (tooling/attest-demo/).
+ATTEST_DEMO_DIR = tooling/attest-demo
+attest-demo: $(ATTEST_DEMO_DIR)/quark_attest_server $(ATTEST_DEMO_DIR)/quark_attest_client
+
+$(ATTEST_DEMO_DIR)/quark_attest_server: $(ATTEST_DEMO_DIR)/quark_attest_server.c $(ATTEST_DEMO_DIR)/demo_net.h $(SDK_DIR)/quark_server.c $(SDK_DIR)/quark_server.h $(SDK_DIR)/quark_attest.h
+	$(CC) $(CFLAGS) -I$(SDK_DIR) $(LDFLAGS) $(ATTEST_DEMO_DIR)/quark_attest_server.c $(SDK_DIR)/quark_server.c -o $@ -lcrypto
+
+$(ATTEST_DEMO_DIR)/quark_attest_client: $(ATTEST_DEMO_DIR)/quark_attest_client.c $(ATTEST_DEMO_DIR)/demo_net.h $(SDK_DIR)/quark_sdk.c $(SDK_DIR)/quark_sdk.h $(SDK_DIR)/quark_attest_sign.c $(SDK_DIR)/quark_attest.h
+	$(CC) $(CFLAGS) -I$(SDK_DIR) $(LDFLAGS) $(ATTEST_DEMO_DIR)/quark_attest_client.c $(SDK_DIR)/quark_sdk.c $(SDK_DIR)/quark_attest_sign.c -o $@ -lcrypto -pthread
+
 clean:
 	@echo "=== Cleaning Build Artifacts ==="
 	cargo clean --manifest-path $(DAEMON_DIR)/Cargo.toml
@@ -131,6 +155,7 @@ clean:
 	rm -f $(GAME_DIR)/game
 	rm -f $(CHEAT_DIR)/cheat
 	rm -f $(SDK_DIR)/libquark_sdk.so*
+	rm -f $(ATTEST_TEST) $(ATTEST_DEMO_DIR)/quark_attest_server $(ATTEST_DEMO_DIR)/quark_attest_client
 	rm -f kernel/quark_cli_hash.h
 	rm -f $(BPF_VMLINUX)
 	-rm -f /run/quark/quark.sock

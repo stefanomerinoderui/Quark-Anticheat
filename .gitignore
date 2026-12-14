@@ -64,3 +64,10 @@ packaging/arch/*.tar.gz
 # Generated from the build host's kernel BTF (`make vmlinux`), consumed by
 # quark_daemon/src/bpf/quark.bpf.c -- ~160k lines, host-specific, not tracked.
 quark_daemon/src/bpf/vmlinux.h
+
+# Attestation challenge: test binary, demo binaries and the demo server's
+# key store (holds players' public keys; regenerated on every run).
+tests/attest/test_attest
+tooling/attest-demo/quark_attest_server
+tooling/attest-demo/quark_attest_client
+attest-keys.txt

@@ -520,6 +520,12 @@ static struct kretprobe quark_kretprobe = {
  * validly-signed (quark_verify_signature) request. Command 3 especially: an
  * unauthenticated version of it would let any local process grant itself read
  * access to every protected process's memory outright.
+ *
+ * Command 4 (query) changes nothing: it answers whether the pid is currently
+ * protected. It still goes through the same gate, because the answer is what
+ * quark_cli signs into an attestation report for a game server
+ * (sdk/quark_attest.h): only a request from the real quark_cli may obtain it,
+ * and a fresh nonce keeps an old "yes" from being replayed.
  */
 static void quark_nl_recv_msg(struct sk_buff *skb) {
   struct nlmsghdr *nlh;
@@ -530,14 +536,14 @@ static void quark_nl_recv_msg(struct sk_buff *skb) {
   nlh = (struct nlmsghdr *)skb->data;
   msg_type = nlh->nlmsg_type;
 
-  if (msg_type != 1 && msg_type != 2 && msg_type != 3) {
+  if (msg_type != 1 && msg_type != 2 && msg_type != 3 && msg_type != 4) {
     pr_warn("[QUARK-KERNEL] Unknown Netlink message type: %d\n", msg_type);
     return;
   }
   // Commands 1 and 3 are request/response (the caller needs to know whether it
-  // actually took effect, not just that the netlink send succeeded); 2 stays
-  // fire-and-forget.
-#define QUARK_EXPECTS_RESPONSE(t) ((t) == 1 || (t) == 3)
+  // actually took effect, not just that the netlink send succeeded); 4 is a
+  // query, so it always answers; 2 stays fire-and-forget.
+#define QUARK_EXPECTS_RESPONSE(t) ((t) == 1 || (t) == 3 || (t) == 4)
 
   if (nlmsg_len(nlh) < sizeof(req)) {
     pr_err("[QUARK-KERNEL] Netlink payload too small for command %d\n",
@@ -592,6 +598,9 @@ static void quark_nl_recv_msg(struct sk_buff *skb) {
     trusted_monitor_pid = req.pid;
     pr_info("[QUARK-KERNEL] Trusted monitor pid set to %d\n", req.pid);
     quark_send_protect_response(nlh->nlmsg_pid, true);
+    break;
+  case 4: // Query: is this pid protected right now? (attestation)
+    quark_send_protect_response(nlh->nlmsg_pid, is_pid_protected(req.pid));
     break;
   default:
     pr_warn("[QUARK-KERNEL] Ignoring unknown command %d\n", msg_type);

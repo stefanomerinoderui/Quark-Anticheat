@@ -10,6 +10,7 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::Duration;
 
+mod attest;
 mod bpf;
 
 // First file descriptor systemd hands to a socket-activated service, per the
@@ -76,6 +77,54 @@ fn systemd_activated_listener() -> Option<UnixListener> {
 const CMD_REGISTER_GAME: u32 = 1;
 const CMD_REGISTER_VAR: u32 = 2;
 const CMD_UPDATE_VAR: u32 = 3;
+// Payload: a game server's challenge (sdk/quark_attest.h). Reply: see attest.rs.
+const CMD_ATTEST: u32 = 4;
+
+/// CMD_ATTEST: has quark_cli ask the kernel whether this connection's game pid
+/// is protected and sign that answer with the game server's challenge. Only a
+/// registered connection may attest, and only for its own pid: the pid comes
+/// from the registered state (peer_cred at REGISTER_GAME), never the payload.
+fn handle_attest(state: &Arc<Mutex<Option<QuarkState>>>, payload: &[u8]) -> Vec<u8> {
+    use attest::{AttestStatus, build_attest_reply};
+
+    if let Err(status) = attest::validate_challenge(payload) {
+        eprintln!("[QUARK-DAEMON] Rejecting ATTEST: malformed challenge ({} bytes).", payload.len());
+        return build_attest_reply(status, None);
+    }
+    let (pid, bpf_lsm_active) = match &*state.lock().unwrap() {
+        Some(s) if s.is_active => (s.pid, s.bpf_lsm_active),
+        _ => {
+            eprintln!("[QUARK-DAEMON] Rejecting ATTEST: connection has no registered game.");
+            return build_attest_reply(AttestStatus::NotRegistered, None);
+        }
+    };
+
+    let mut cmd = quark_cli_command(4, pid);
+    cmd.args(attest::attest_cli_args(bpf_lsm_active, payload));
+    match cmd.output() {
+        Ok(out) => {
+            let stdout_str = String::from_utf8_lossy(&out.stdout);
+            match attest::parse_attest_output(&stdout_str) {
+                Some(body) if out.status.success() => {
+                    println!("[QUARK-DAEMON] Signed attestation report for PID {}.", pid);
+                    build_attest_reply(AttestStatus::Ok, Some(&body))
+                }
+                _ => {
+                    eprintln!(
+                        "[QUARK-DAEMON] quark_cli could not attest PID {}: {}",
+                        pid,
+                        String::from_utf8_lossy(&out.stderr)
+                    );
+                    build_attest_reply(AttestStatus::SignerFailed, None)
+                }
+            }
+        }
+        Err(e) => {
+            eprintln!("[QUARK-DAEMON] Failed to execute quark_cli for ATTEST: {:?}", e);
+            build_attest_reply(AttestStatus::SignerFailed, None)
+        }
+    }
+}
 
 // CMD_REGISTER_GAME reply, mirrored by QUARK_REGISTER_ACK_SIZE in sdk/quark_sdk.c:
 // [ok:1][is_testing_build:1][version:16][bpf_lsm_active:1]
@@ -109,6 +158,9 @@ struct QuarkState {
     pid: i32,
     variables: HashMap<u64, MonitoredVar>,
     is_active: bool,
+    // Whether this pid was mirrored into the BPF-LSM hooks at registration;
+    // reported (signed) in attestation reports.
+    bpf_lsm_active: bool,
 }
 
 fn bytes_to_u64(buf: &[u8], size: u32) -> u64 {
@@ -321,6 +373,7 @@ fn handle_client(mut stream: UnixStream, bpf: Option<&bpf::QuarkBpf>) -> std::io
                     pid,
                     variables: HashMap::new(),
                     is_active: true,
+                    bpf_lsm_active,
                 });
 
                 // Spawn the monitoring thread (runs in user-space as redundancy / logging)
@@ -423,6 +476,13 @@ fn handle_client(mut stream: UnixStream, bpf: Option<&bpf::QuarkBpf>) -> std::io
                     && let Some(var) = s.variables.get_mut(&address) {
                         var.expected_value = new_value;
                     }
+            }
+            CMD_ATTEST => {
+                let reply = handle_attest(&state, &payload);
+                if let Err(e) = stream.write_all(&reply) {
+                    eprintln!("[QUARK-DAEMON] Failed to send attestation reply: {:?}", e);
+                    return Err(e);
+                }
             }
             _ => {
                 println!("[QUARK-DAEMON] Unknown command: {}", command);
