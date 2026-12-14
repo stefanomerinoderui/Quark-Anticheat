@@ -1,4 +1,5 @@
-# Builds the Arch Linux packages (packaging/arch/) on every PR and push to main.
+# Builds the Arch Linux packages (packaging/arch/) on every PR and push to main
+# that changes something besides documentation.
 # On a v* tag it also signs them, attaches them to a GitHub Release and publishes
 # a signed pacman repository on GitHub Pages.
 #
@@ -9,11 +10,20 @@
 #   Settings > Environments > github-pages: allow tags matching v*
 name: Arch packages
 
+# Commits that only touch documentation (docs/ and any .md file) go straight to
+# main and do not need a package build, so path filters skip them. GitHub does
+# not evaluate path filters on tag pushes: a v* tag always builds and publishes.
 on:
   push:
     branches: [main]
     tags: ['v*']
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
   pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
   workflow_dispatch:
 
 permissions:
