@@ -365,7 +365,7 @@ Se aplica el esquema de cinco fuerzas ampliado (competidores actuales, entrantes
 |---|---|---|---|---|
 | Easy Anti-Cheat (Epic Games) | Anticheat comercial, disponible gratis a través de Epic Online Services en todas las plataformas de PC (según Epic). Bajo Proton el *runtime* es un puente y el cliente nativo (`easyanticheat_x64.so`) lo aporta el juego (análisis estático propio). | Funciona vía Wine/Proton si el desarrollador lo activa en el portal de Epic (Epic, 2021). Análisis dinámico propio: un juego, sin partida en línea. | Propietario, cerrado | Epic Online Services (2021); GamingOnLinux (2021a); Wikipedia (2026b); `EAC.md` |
 | BattlEye (BattlEye Innovations) | Anticheat comercial. El *runtime* de Proton distribuye el cliente real (`BEClient_x64.so`), empaquetado y virtualizado; solo legible en parte en el volcado propio. | Opt-in: el desarrollador debe solicitarlo a BattlEye (GamingOnLinux, 2021a, 2021b). Un juego puede incluir BattlEye sin habilitar Proton (GamingOnLinux, 2024b). | Propietario, cerrado | GamingOnLinux (2021a, 2021b, 2024b); `BattlEye.md` |
-| VAC (Valve) | Sistema de Valve que detecta cheats en la PC del usuario con una base de cheats conocidos, similar a un antivirus; reportado como de espacio de usuario, no de kernel (descripción de terceros; Valve no publica el detalle interno). Los bans se aplican vía API de Steamworks. | La versión de Linux es idéntica a la de Windows (Valve Developer Community, s. f.). | Propietario, ligado a Steam/Steamworks | Valve Corporation (s. f.); Valve Developer Community (s. f.) |
+| VAC (Valve) | Sistema de Valve que detecta cheats en la PC del usuario con una base de cheats conocidos, similar a un antivirus; reportado como de espacio de usuario, no de kernel (descripción de terceros; Valve no publica el detalle interno). Los bans se aplican vía API de Steamworks. | La versión de Linux es idéntica a la de Windows (Valve Developer Community, s. f.). | Propietario, ligado a Steam/Steamworks | Valve Corporation (s. f.-a); Valve Developer Community (s. f.) |
 | Vanguard (Riot Games) | Anticheat con driver; Riot afirma que necesita verificar el entorno y atestar estado de arranque y módulos de kernel. | No soportado; Riot declara que Linux no permite atestar el estado de arranque ni los módulos de kernel, y que rechaza emulación y VM. | Propietario, cerrado, ligado a títulos de Riot | GamingOnLinux (2024a) |
 | Easy Anti-Cheat para Linux v2 (Epic) | Servicio systemd + programas BPF-LSM, sin módulo de kernel; ocho requisitos de plataforma (BPF-LSM, *lockdown*, Secure Boot, TPM 2.0, IOMMU, entre otros). Se describe según documentación pública y la investigación interna; su funcionamiento no es público y no puede observarse. | Nativo Linux con requisitos estrictos | Propietario | `EAC_BPF_LSM_Service.md` §0–§3; Phoronix (s. f.); It's FOSS (2026) |
 | **Quark Anticheat** | Módulo de kernel (C) + BPF-LSM/eBPF + demonio (Rust) + SDK (C). Bloquea localmente `ptrace`, `/proc/<pid>/mem` y `process_vm_*` en Ring 0; bloquea BPF de *tracing*; autoprotege al demonio (Features §1). | Nativo Linux. Validado en VM, build de *testing*, juego simulado y motor real. | **Abierto**, académico, documentado (GNU GPLv3, Cap. VIII) | Features; Anexo III.6, §A, §C |
@@ -769,6 +769,8 @@ No hay datos de mercado propios (Cap. II pendiente de encuesta). No hay presupue
 | Documentación, informe e imágenes del vault | Autoría del autor y del colaborador | Licencia GNU GPLv3, decisión del autor para todo el proyecto |
 
 La autoría y el derecho de autor surgen sin registro formal; el registro de obra ante el organismo competente es opcional. No se atribuye derechos a la facultad.
+
+**Origen del nombre.** La denominación «Quark» es un juego de palabras con Proton, la capa de compatibilidad de Valve que permite a los usuarios de Linux jugar la versión para Windows de un juego (Valve Corporation, s. f.-b). En física de partículas, el protón es una partícula compuesta y estable de la familia de los hadrones, formada por dos quarks *up* y un quark *down* (CERN, s. f.-a). El quark, en cambio, es una partícula elemental: no existe en forma libre, por el fenómeno llamado confinamiento de color, y se une a otros quarks mediante gluones para formar hadrones como el protón (CERN, s. f.-b). El nombre traslada esa relación al proyecto: así como un quark es una parte más pequeña que compone al protón, Quark se plantea como una pieza más pequeña y específica del ecosistema de juego en Linux que Proton representa, dedicada a una función que Proton no cubre: el anticheat de nivel de kernel (Cap. I). «Anticheat» es un término genérico que describe la función del producto; el elemento distintivo de la marca es «Quark» (criterio del autor; la distintividad frente a los antecedentes de 8.3 la valora el examinador del INPI).
 
 ## **8.2. Definición de clases internacionales a seleccionar**
 
@@ -1438,6 +1440,10 @@ Boehm, B. W. (1988). A spiral model of software development and enhancement. *Co
 
 Boehm, B. W., Abts, C., Brown, A. W., Chulani, S., Clark, B. K., Horowitz, E., Madachy, R., Reifer, D. J., & Steece, B. (2000). *Software cost estimation with COCOMO II*. Prentice Hall.
 
+CERN. (s. f.-a). *Proton*. CERN Open Data Portal, glosario. Recuperado el 14 de diciembre de 2026, de [https://opendata.cern.ch/glossary/Proton](https://opendata.cern.ch/glossary/Proton)
+
+CERN. (s. f.-b). *Quark*. CERN Open Data Portal, glosario. Recuperado el 14 de diciembre de 2026, de [https://opendata.cern.ch/glossary/Quark](https://opendata.cern.ch/glossary/Quark)
+
 Dot Esports. (2026, octubre). *Steam all-time record 43.5 million concurrent users* \[Título tomado de la URL; autor y día no verificados\]. Recuperado el 25 de noviembre de 2026, de [https://dotesports.com/general/news/steam-all-time-record-43-5-million-concurrent-users](https://dotesports.com/general/news/steam-all-time-record-43-5-million-concurrent-users)
 
 Epic Online Services. (2021, 23 de septiembre). *Epic Online Services launches anti-cheat support for Linux, Mac and Steam Deck*. [https://onlineservices.epicgames.com/en-US/news/epic-online-services-launches-anti-cheat-support-for-linux-mac-and-steam-deck](https://onlineservices.epicgames.com/en-US/news/epic-online-services-launches-anti-cheat-support-for-linux-mac-and-steam-deck) (contenido tomado de resúmenes de búsqueda; la página exigió autenticación)
@@ -1476,7 +1482,9 @@ The kernel development community. (2024b). *Rust.* The Linux Kernel documentatio
 
 United States Patent and Trademark Office. (2024). *Nice Agreement twelfth edition, version 2024: General remarks, class headings and explanatory notes*. [https://www.uspto.gov/trademarks/trademark-updates-and-announcements/nice-agreement-twelfth-edition-version-2024-general](https://www.uspto.gov/trademarks/trademark-updates-and-announcements/nice-agreement-twelfth-edition-version-2024-general)
 
-Valve Corporation. (s. f.). *Anti-cheat and game bans*. Steamworks Documentation. [https://partner.steamgames.com/doc/features/anticheat/vac_integration](https://partner.steamgames.com/doc/features/anticheat/vac_integration)
+Valve Corporation. (s. f.-a). *Anti-cheat and game bans*. Steamworks Documentation. [https://partner.steamgames.com/doc/features/anticheat/vac_integration](https://partner.steamgames.com/doc/features/anticheat/vac_integration)
+
+Valve Corporation. (s. f.-b). *Steam's Proton support for Windows games*. Steamworks Documentation. Recuperado el 14 de diciembre de 2026, de [https://partner.steamgames.com/doc/store/application/platforms/linux/proton](https://partner.steamgames.com/doc/store/application/platforms/linux/proton)
 
 Valve Corporation. (2026). *Steam Hardware & Software Survey: October 2026.* Recuperado el 25 de noviembre de 2026, de [https://store.steampowered.com/hwsurvey/](https://store.steampowered.com/hwsurvey/)
 

@@ -43,3 +43,7 @@ Sesión de terminal local, sin enlace compartible.
 ## 2026-12-10 — agent:claude-sonnet-5-5 — PR de protección al arranque y actualización de la VM
 Sesión de terminal local, sin enlace compartible.
 1. **Abrir un PR a `main` y actualizar la VM, restaurada a un estado anterior.** Resultado: PR #8 desde `feature/gameStartProtection`, con `main` mergeado. En la VM se compiló e instaló Quark (módulo de pruebas) y se recompiló RecoilEngine con la SDK actual. Verificado en la VM: el juego de prueba arranca con BPF-LSM activo, el cheat como root recibe `Permission denied`, y el motor queda protegido por el módulo.
+
+## 2026-12-14 — Claude (claude.ai, sesión de proyecto) — `agent:claude-opus-5-5` — origen del nombre en el Cap. VIII
+Sesión de un proyecto de claude.ai, sin enlace compartible.
+1. **Agregar al Cap. VIII el juego de palabras Quark/Proton, con definiciones de quark y protón tomadas de fuentes citables.** El autor explicó que el nombre alude a Proton (capa de compatibilidad de Valve) porque un quark es más pequeño que un protón y lo compone, y que «anticheat» es un término genérico. Resultado: párrafo «Origen del nombre» en 8.1 de `Informe-PIF-Avance.md`, citando el glosario del CERN Open Data Portal (*Proton*, *Quark*) y la documentación de Steamworks sobre Proton; nuevas entradas en la Bibliografía y desambiguación de Valve Corporation (s. f.-a / s. f.-b). Rama `docs/origen-nombre-quark`.
