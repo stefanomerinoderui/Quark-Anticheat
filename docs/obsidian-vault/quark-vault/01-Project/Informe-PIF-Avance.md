@@ -451,11 +451,31 @@ El proyecto lo desarrollan dos personas con roles diferenciados, pero la present
 
 El equipo se comunica de forma asincrónica y realiza reuniones de seguimiento para la revisión de hitos. Todo lo posterior a la defensa queda fuera del alcance del informe.
 
+**Actividades y responsabilidades por integrante.** La Tabla V-3 reparte las actividades del proyecto entre los integrantes (Art. 4) y da la evidencia de cada asignación. La fuente principal es la autoría de los commits de `main@804ac70` (cuentas `gmartineza` para Gabriel; `Billones142` y `stefanomerinoderui` para Stefano) y la actividad del tablero de Trello del proyecto. En `main@804ac70` hay 54 commits sin contar los de fusión: 35 de Stefano y 19 de Gabriel. La cantidad de commits indica quién registró cada cambio y no mide esfuerzo. Once commits de Stefano del 2026-08-27 al 2026-08-31 se hicieron con un agente de programación (Declaración de uso de inteligencia artificial).
+
+**Tabla V-3. Actividades y responsabilidades por integrante** (R = responsable; P = participa; fuente: `git log` de `main@804ac70` y actividad del tablero de Trello, consultados el 2026-12-14)
+
+| Actividad | Gabriel | Stefano | Evidencia |
+| :---- | :---- | :---- | :---- |
+| Planificación, cronograma y tablero de gestión | R | P | 25 tarjetas del plan por etapas (E1.1 a E4.4) creadas por Gabriel en Trello el 2026-07-09; 26 movimientos de tarjetas de Stefano entre agosto y noviembre de 2026 |
+| Módulo de kernel, demonio en Rust, SDK y programas eBPF | — | R | Commits `9b9aa22`, `174e467`, `6b05ad7`, `48cc3f6`, `333bbe2`, `e497dbf`, `35c6031` (Stefano); Gabriel no tiene commits en `kernel/`, `quark_daemon/` ni `sdk/` |
+| Integración con RecoilEngine (Beyond All Reason) | — | R | Fork `Billones142/RecoilEngine`, submódulo (`be83f67`, `74e7af1`, `d15a37c`, `efcaa60`), PR #1 |
+| Pruebas en VM y documentación técnica del código | P | R | Guía de la VM, juego simulado y atacante (Stefano; `57bc4f5`, `38d49cd`, `1499c48`); script de capturas `capture.sh` (Gabriel, `af7e17f`) |
+| Empaquetado, instalador e integración continua | P | R | PR #6 y #7 (Stefano: `bdb0c4e`, `db83eb5`, `4f8a3ab`); fusión del PR #6 y tag `v0.1.0` sobre `84335fb` (Gabriel) |
+| Integración de ramas en `main` | R | P | Fusiones de los PR #4, #5 y #6 (Gabriel); PR #3, #7 y #8 (Stefano) |
+| Informe del PIF, vault y generación del PDF | R | P | `a0f5460`, `7604129`, `b3fe99a`, `535885f`, `cbfb87b` (Gabriel); aportes de Stefano a la documentación técnica que el informe cita (`40a788a`) |
+| Autorrevisión con el harness de la cátedra y respuesta a observaciones | R | — | `4def3ef`, `1139591` (Gabriel) |
+| Licencia y propiedad intelectual (búsqueda en el INPI) | R | — | `82f0e4d`, `b3096e7` (Gabriel) |
+| Relevamiento de mercado y encuesta (Cap. II) | R | — | Tarjetas de la encuesta y del perfil de Reddit creadas y movidas por Gabriel en Trello (2026-09-15 a 2026-10-15); bitácora de Gabriel |
+| Investigación de anticheats bajo Proton (`proton-anticheats`) | P | P | Repositorio propio de ambos integrantes; el reparto interno no consta en registros |
+| Titularidad del repositorio de trabajo | — | R | `https://github.com/stefanomerinoderui/Quark-Anticheat` |
+| Presentación y defensa del PIF | R | — | Único integrante que presenta y defiende (Cap. X) |
+
 ## **5.4. Cronograma (Gantt)**
 
 El cronograma planificado se estructura en cuatro etapas distribuidas entre mayo y noviembre de 2026, con un horizonte total de siete meses; la ejecución real se resume en la Tabla V-1. Las etapas de análisis técnico y diseño arquitectónico se solapan parcialmente en junio. El desarrollo del módulo concentra la mayor parte del esfuerzo, de julio a octubre, con las pruebas corriendo en paralelo. La validación se inicia en octubre solapada con el cierre del desarrollo, dejando noviembre para pruebas finales, medición de rendimiento, documentación y defensa.
 
-**Tabla V-3. Cronograma Gantt planificado** (■ = mes planificado de la etapa; el detalle por actividad se infiere del orden y las dependencias)
+**Tabla V-4. Cronograma Gantt planificado** (■ = mes planificado de la etapa; el detalle por actividad se infiere del orden y las dependencias)
 
 | N° | Actividad | Dependencias | May | Jun | Jul | Ago | Sep | Oct | Nov |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -483,7 +503,7 @@ El cronograma planificado se estructura en cuatro etapas distribuidas entre mayo
 
 El análisis PERT identifica trece actividades distribuidas en cuatro etapas, con duraciones estimadas mediante la ponderación de tiempos optimistas, más probables y pesimistas. El camino crítico recorre las actividades E1.1/E1.2 → E2.1/E2.2 → E3.1 → E4.1 → E4.2 → E4.4, con una duración total esperada de 19 semanas. Las actividades E1.3, E2.3 y E4.3 presentan holgura y no condicionan el plazo final. La actividad de mayor varianza es E3.1 (desarrollo del módulo de kernel, Var \= 2,25), lo que la identifica como el principal factor de riesgo sobre el cronograma.
 
-**Tabla V-4. Tiempos PERT del proyecto** (tiempos en semanas)
+**Tabla V-5. Tiempos PERT del proyecto** (tiempos en semanas)
 
 | ID | Precedente | T. optimista | T. medio | T. pesimista | T. esperado | Varianza |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -501,7 +521,7 @@ El análisis PERT identifica trece actividades distribuidas en cuatro etapas, co
 | E4.3 | E4.1 | 1 | 1,5 | 3 | 1,7 | 0,11 |
 | E4.4 | E4.2, E4.3 | 1 | 2 | 3 | 2,0 | 0,11 |
 
-**Figura 1. Grafo PERT con CPM del proyecto.** Los precedentes de cada actividad constan en la Tabla V-4 y el camino crítico se describe arriba (E1.1/E1.2 → E2.1/E2.2 → E3.1 → E4.1 → E4.2 → E4.4; 19 semanas). La lámina gráfica del grafo original no se incorpora a esta versión; la reconstrucción visual a partir de la Tabla V-4 es una tarea editorial pendiente de una persona.
+**Figura 1. Grafo PERT con CPM del proyecto.** Los precedentes de cada actividad constan en la Tabla V-5 y el camino crítico se describe arriba (E1.1/E1.2 → E2.1/E2.2 → E3.1 → E4.1 → E4.2 → E4.4; 19 semanas). La lámina gráfica del grafo original no se incorpora a esta versión; la reconstrucción visual a partir de la Tabla V-5 es una tarea editorial pendiente de una persona.
 
 ## **5.6. Estimación de Tamaño y Esfuerzo**
 
@@ -509,7 +529,7 @@ El análisis PERT identifica trece actividades distribuidas en cuatro etapas, co
 
 Para proyectos de complejidad similar en el ecosistema Linux, la estimación de origen fue la siguiente:
 
-**Tabla V-5. Estimación de SLOC por componente (planificación de origen)**
+**Tabla V-6. Estimación de SLOC por componente (planificación de origen)**
 
 | Componente | Descripción | SLOC estimado |
 | :---- | :---- | :---- |
@@ -525,7 +545,7 @@ El valor central adoptado fue **8.000 SLOC**. Esa estimación se conserva como r
 
 Como pauta general, prevalece lo ocurrido: el tamaño real se mide en el árbol de `Dev` en el commit `35c6031`. Comando: `python tooling/sloc.py ../quark-wt/Dev`. SLOC = líneas no vacías y no solo comentario (`//`, `/* */` y `#` en shell), contadas con la heurística de `tooling/sloc.py`. Exclusiones: `Cargo.lock`, `Makefile`, la documentación, el submódulo `RecoilEngine`, el código de terceros y las 11 pruebas `#[test]` del servicio, que están dentro de `main.rs` y `bpf.rs` y no se separan. No se usó `cloc` ni `tokei` porque no están instalados en el entorno de medición.
 
-**Tabla V-6. SLOC real por componente (Dev@35c6031)**
+**Tabla V-7. SLOC real por componente (Dev@35c6031)**
 
 | Componente | Archivos | SLOC |
 | :---- | :---- | :---- |
@@ -544,7 +564,7 @@ El tamaño real (2,762 KSLOC con pruebas; 1,977 KSLOC solo el producto) es menor
 
 Para el componente de kernel, que no se mide bien con SLOC puro, la planificación aplicó estimación por Story Points:
 
-**Tabla V-7. Estimación en Story Points del módulo de kernel (planificación de origen)**
+**Tabla V-8. Estimación en Story Points del módulo de kernel (planificación de origen)**
 
 | Historia / Tarea | Complejidad | SP |
 | :---- | :---- | :---- |
@@ -563,7 +583,7 @@ El ítem «Integración con Rust for Linux» no se ejecutó; el esfuerzo se reas
 
 Se mantiene la metodología: el modelo utiliza factores de escala y multiplicadores de esfuerzo (cost drivers) para ajustar la estimación (Boehm et al., 2000).
 
-**Tabla V-8. Factores de costo COCOMO II (sin cambios respecto de la planificación)**
+**Tabla V-9. Factores de costo COCOMO II (sin cambios respecto de la planificación)**
 
 | Factor | Descripción | Nivel | Multiplicador |
 | :---- | :---- | :---- | :---- |
@@ -587,7 +607,7 @@ Fórmula aplicada, sin cambios: **Esfuerzo = A × (KSLOC)^B × EAF**, con A = 3,
 * Con 1,977 KSLOC: (1,977)^1,12 ≈ 2,14; esfuerzo ≈ 21,5 personas-mes en forma pura, ≈ 3,2 con reducción, ≈ 258 horas-persona.
 * Referencia de origen: 8,0 KSLOC con EAF = 3,76 dio ≈ 116 personas-mes puras y ≈ 1.392 horas-persona; con el EAF corregido, ≈ 103 personas-mes puras y ≈ 1.236 horas-persona.
 
-**Tabla V-9. Resumen de la estimación de esfuerzo**
+**Tabla V-10. Resumen de la estimación de esfuerzo**
 
 | Métrica | Origen (planificación) | Recalculado (tamaño real, con pruebas) |
 | :---- | :---- | :---- |
@@ -604,9 +624,9 @@ Fórmula aplicada, sin cambios: **Esfuerzo = A × (KSLOC)^B × EAF**, con A = 3,
 
 ## **5.7. Gestión de Riesgos**
 
-Se identifican catorce riesgos: los siete primeros se planificaron y los siete restantes se observaron durante el desarrollo ([[Risk-Register]]).
+Se identifican quince riesgos: los siete primeros se planificaron, los siete siguientes se observaron durante el desarrollo ([[Risk-Register]]) y R15 se agrega en la revisión del 2026-12-14.
 
-**Tabla V-10. Identificación de riesgos y estado al 2026-11-25**
+**Tabla V-11. Identificación de riesgos y estado al 2026-11-25**
 
 | ID | Riesgo | Categoría | Prob. | Impacto | Estado |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -624,6 +644,7 @@ Se identifican catorce riesgos: los siete primeros se planificaron y los siete r
 | R12 | Documentación que contradice al código | Calidad | Alta | Medio | Corregido en esta versión del informe |
 | R13 | Divergencia de ramas | Configuración | Alta | Medio | Vigente |
 | R14 | Overhead sin medir con poco tiempo restante | Técnico | Alta | Alto | Vigente |
+| R15 | Pérdida de un integrante (abandono o imposibilidad de continuar) | Organizacional | Baja | Alto | Vigente; agregado el 2026-12-14 |
 
 **Planes preventivos y contingentes**
 
@@ -634,10 +655,11 @@ Se identifican catorce riesgos: los siete primeros se planificaron y los siete r
 * **R5 — Disponibilidad reducida de un integrante.** *Preventivo:* las reuniones de seguimiento reducen la dependencia crítica. *Contingente:* se renegocia el alcance con los docentes en la revisión de hito más próxima, priorizando el núcleo funcional.
 * **R6 — Limitaciones del videojuego seleccionado.** *Estado:* mitigado; la integración con RecoilEngine/Beyond All Reason se logró. El plan de evaluar al menos dos candidatos no consta como ejecutado.
 * **R7 — Cambios en interfaces internas del kernel.** *Preventivo:* se evitan las interfaces experimentales y se documentan los kernels de prueba. *Contingente:* si una actualización rompe funcionalidades, el entorno se fija en la versión estable y no se actualiza hasta el cierre.
+* **R15 — Pérdida de un integrante.** Se distingue de R5 porque el integrante deja el proyecto, no solo reduce su dedicación. La probabilidad se estima baja porque ambos integrantes siguen activos en diciembre de 2026 (commits de Stefano del 2026-12-10; Tabla V-3). El impacto es alto por dos dependencias concretas: Stefano es el responsable del código del módulo, el demonio y el SDK, y es titular del repositorio de trabajo y del fork de RecoilEngine. *Preventivo:* todo el conocimiento queda en el repositorio (regla del 2026-12-14: el repositorio es la fuente de verdad), cada cambio entra por commit con mensaje descriptivo, la licencia GNU GPLv3 permite continuar el trabajo desde una copia, y el autor conserva un clon completo del repositorio y del submódulo. *Contingente:* si Stefano deja el proyecto, el autor congela el alcance en el último tag que funcione, lo presenta según la regla de entrega (6.3) y renegocia con la cátedra el trabajo pendiente (C.6); si el autor no puede continuar, el PIF no se presenta en esta fecha, porque solo él lo defiende. Acción pendiente: confirmar que el autor tiene permisos de administración sobre el repositorio, o acordar con Stefano su transferencia o una copia espejo (UNVERIFIED a la fecha).
 
 ## **5.8. Hitos de Control**
 
-**Tabla V-11. Hitos de control y estado al 2026-11-25**
+**Tabla V-12. Hitos de control y estado al 2026-11-25**
 
 | Hito | Descripción | Fecha estimada | Entregable asociado | Estado al 2026-11-25 |
 | :---- | :---- | :---- | :---- | :---- |
@@ -667,7 +689,23 @@ El historial de git (29 commits en `Dev` y 3 *pull requests* integrados) registr
 
 ## **6.3. Gestión de la Configuración**
 
-La gestión de la configuración se apoya en el sistema de control de versiones del repositorio, que conserva el historial de cambios del módulo de kernel, el servicio de usuario, la API/SDK y la suite de pruebas. La documentación técnica registra los kernels de prueba (7.0.9 en Nobara 43; 7.3.1 en CachyOS como propuesta futura) y no fija una versión mínima soportada; el módulo se compila contra los *headers* de cada equipo y `vmlinux.h` se genera por equipo, con relocalizaciones CO-RE (ver R4 y R7, Capítulo V). El control de versiones usa ramas con integración por *pull request*; el estado de las ramas está en el Anexo III.
+La gestión de la configuración se apoya en el sistema de control de versiones del repositorio, que conserva el historial de cambios del módulo de kernel, el servicio de usuario, la API/SDK y la suite de pruebas. La documentación técnica registra los kernels de prueba (7.0.9 en Nobara 43; 7.3.1 en CachyOS como propuesta futura) y no fija una versión mínima soportada; el módulo se compila contra los *headers* de cada equipo y `vmlinux.h` se genera por equipo, con relocalizaciones CO-RE (ver R4 y R7, Capítulo V). El control de versiones usa ramas con integración por *pull request* para el código; el estado de las ramas está en el Anexo III.
+
+**Ramas desde el 2026-12-14: integración diferenciada según el tipo de cambio.** La rama `Dev` ya no existe y `main` es la rama de integración (`main@804ac70` incluye la protección al arranque del PR #8). Por decisión del autor del 2026-12-14, los cambios se integran a `main` de dos maneras distintas:
+
+* **Documentación** (vault, informe, notas, figuras): se registra directamente en `main`, sin rama ni *pull request*. En palabras del autor, «la documentación no es necesario que pase por un PR hacia main en este proyecto».
+* **Código** (módulo, demonio, SDK, pruebas, empaquetado, flujos de integración continua): entra por una rama corta desde `main` y un *pull request* que revisa el otro integrante y que valida el flujo «Arch packages» (`.github/workflows/arch-packages.yml`), que compila los paquetes de Arch Linux y el módulo con DKMS.
+
+**Por qué apareció como punto de dolor.** El 2026-12-14 se abrieron cuatro ramas en pocas horas que tocaban documentación: `docs/origen-nombre-quark`, `docs/registro-2026-12-14`, `docs/ecc-firma-challenge` y `feature/attest-challenge`, esta última con código y notas mezclados. Las cuatro agregaban entradas al final del mismo archivo, `06-Cycles/AI-Prompt-Log.md`, por lo que cada integración chocaba con las demás en el mismo lugar. Además, `dev/docs` tenía 2 commits propios sin integrar y 16 commits de atraso respecto de `main@804ac70`; entre su último commit (2026-11-26) y esa fecha no se aplicaron correcciones del informe (6.7). Pasar la documentación por un *pull request* agregaba una espera de revisión a cambios que no alteran el software que se ejecuta, y esa espera multiplicaba las ramas abiertas. El código mantiene el *pull request* porque un error allí sí afecta al módulo, al demonio o a los paquetes que se publican. Las decisiones constan en `06-Cycles/Registro-Decisiones-2026-12-14.md`.
+
+**Regla en el repositorio (pendiente).** El autor pidió evaluar si GitHub puede impedir los *push* directos a `main` salvo cuando solo modifican directorios de documentación. Queda pendiente verificar si la función existe para un repositorio público de una cuenta personal y quién puede configurarla; el repositorio pertenece a la cuenta del colaborador, por lo que en principio solo él administra su configuración (UNVERIFIED). Mientras no exista esa regla, la separación se cumple por acuerdo entre los integrantes.
+
+**Versiones y regla de entrega.** Cada versión se identifica con un tag `vX.Y.Z` sobre `main`. Al subir un tag `v*`, el mismo flujo firma los paquetes, los adjunta a un *release* de GitHub y publica un repositorio de pacman firmado en GitHub Pages. El primer tag es `v0.1.0`, sobre `84335fb` (2026-11-26), y su corrida (#4) terminó bien. La regla de entrega, fijada por el autor el 2026-12-14, es:
+
+1. Se entrega siempre el tag más reciente.
+2. Si a último momento el tag más reciente no funciona y uno anterior sí, se presentan los dos: el anterior muestra lo que llegó a funcionar y el más reciente muestra qué no se pudo resolver y por qué.
+
+La regla responde a lo que evalúa el tribunal: que el problema sea relevante y que su resolución se demuestre con método de ingeniería, incluido lo que quedó sin resolver. Como práctica propuesta, a acordar con el colaborador, un tag se crea solo sobre un commit de `main` con la integración continua en verde, y el PDF del informe se genera desde ese mismo commit, cuyo identificador queda impreso en el documento (`tooling/build_informe.sh`).
 
 ## **6.4. Testing del Proyecto**
 
@@ -696,6 +734,33 @@ El seguimiento previsto es una reunión de sincronización semanal y una revisi�
 | Estabilidad del módulo | 0 panics no controlados | Sin registro de panics por sesión |
 
 No existen revisiones por hito documentadas en su momento; los resultados que se disponen se recogen en el Capítulo XII.
+
+## **6.6. Definición de terminado**
+
+Una tarea del tablero pasa a la columna de hechas solo si cumple todos los criterios que le corresponden. Los criterios reúnen reglas que el proyecto ya aplica, escritas en `AGENTS.md`, en `Working-Guidelines.md` y en el registro de decisiones del 2026-12-14; se proponen como definición de terminado el 2026-12-14 y quedan a confirmar por ambos integrantes en la próxima reunión de seguimiento.
+
+**Tabla VI-2. Definición de terminado**
+
+| Tipo de tarea | Criterio | Cómo se comprueba |
+| :---- | :---- | :---- |
+| Toda tarea | El resultado está en el repositorio (`main`) y la tarjeta del tablero enlaza el commit, el *pull request* o la nota | Enlace en la tarjeta; `git log` |
+| Toda tarea | Cada afirmación nueva tiene evidencia (commit, `archivo:línea`, captura o cita) y lo inferido se marca `UNVERIFIED` | Lectura del cambio |
+| Código | Entró por *pull request* revisado por el otro integrante y la integración continua terminó en verde | Página del PR y corrida de «Arch packages» |
+| Código | `make lint` sin errores y las pruebas del componente pasan | Salida de `make lint` y de las pruebas |
+| Código que cambia el comportamiento protegido | Se ejecutó el escenario correspondiente en la VM y la captura registra `git_commit` | Captura en `03-Testing/` |
+| Documentación del vault | `tooling/check_append_only.py --worktree` sin violaciones | Salida del script |
+| Capítulo del informe | El PDF se genera con `tooling/build_informe.sh` y el capítulo no tiene marcadores «A completar» ni «Pendiente» | PDF y `grep` |
+| Trabajo asistido por IA | Hay una entrada en `06-Cycles/AI-Prompt-Log.md` y en el registro de sesiones de la Declaración de uso de IA | Ambos archivos |
+
+## **6.7. Retrospectiva**
+
+Hasta noviembre de 2026 no se hicieron retrospectivas registradas; las lecciones de ese período se reconstruyeron a posteriori en el Capítulo XII. Desde el 2026-12-14 se adopta una retrospectiva al cierre de cada iteración del tablero, con tres preguntas (qué funcionó, qué no funcionó, qué se cambia), cuyo resultado se registra en el vault y se convierte en tarjetas.
+
+**Retrospectiva del período 2026-11-26 a 2026-12-14.** Se escribe a partir del historial de git, del tablero y de los informes del harness de autorrevisión; ambos integrantes la revisan en la próxima reunión de seguimiento.
+
+* **Qué funcionó.** La autorrevisión con el harness de la cátedra convirtió las observaciones en una lista cerrada (14 corregibles, 0 bloqueantes en la reentrega 1). El empaquetado firmado y la integración continua dieron, por primera vez, una versión identificada por tag (`v0.1.0`). La protección al arranque se integró a `main` por *pull request* con cuatro corridas de integración continua en verde (PR #8).
+* **Qué no funcionó.** Las ramas de documentación paralelas (`dev/docs` y varias ramas cortas) quedaron sin integrar y chocaban en los mismos archivos. Las observaciones de la reentrega 1 quedaron 18 días sin correcciones en el repositorio. Las horas de trabajo siguen sin registrarse, lo que impide calcular los indicadores de la Tabla VI-1.
+* **Qué se cambia.** Decidido por el autor: la documentación se registra directamente en `main` y cada versión que se presente lleva tag (6.3). Propuesto, a acordar con el colaborador: aplicar la definición de terminado (6.6) y registrar en cada tarjeta las horas dedicadas, para poder calcular el desvío de esfuerzo.
 
 # **CAPÍTULO VII — MARKETING DEL PROYECTO**
 
@@ -1207,7 +1272,9 @@ Validación respaldada por documentación (no repetida por esta redacción; alca
 * **Merino De Rui, Stefano Nahuel** — colaborador, analista y desarrollador, con atribución; no presenta ni defiende este PIF y adeuda materias para ser elegible.
 * **Cátedra:** Ing. Sergio Lapertosa, Ing. Augusto Portillo e Ing. Martin Jones.
 
-El esfuerzo planificado ascendía a ≈ 696 horas por integrante a lo largo de 8 meses (≈ 22 h/semana) según la estimación original (sección 5.6). Esa cifra proviene del EAF de origen (3,76) y de 8 KSLOC estimadas; recalculada con el tamaño real (2,762 KSLOC) y el EAF corregido (3,34), la estimación equivale a ≈ 376 horas-persona totales. **Las horas reales no se registran**, por lo que no se informa esfuerzo real.
+El esfuerzo planificado ascendía a ≈ 696 horas por integrante a lo largo de 8 meses (≈ 22 h/semana) según la estimación original (sección 5.6). Esa cifra proviene del EAF de origen (3,76) y de 8 KSLOC estimadas; recalculada con el tamaño real (2,762 KSLOC) y el EAF corregido (3,34), la estimación equivale a ≈ 376 horas-persona totales. **Las horas reales no se registran**, por lo que no se informa esfuerzo real; la sección 10.3 valoriza las horas estimadas con una tarifa de referencia declarada.
+
+**Justificación de las asignaciones.** Gabriel concentra la planificación, el informe y la defensa porque es el único integrante que presenta el PIF. Stefano concentra el código porque es el integrante con experiencia previa en el repositorio de trabajo, del que es titular, y en el desarrollo del módulo y del demonio desde el primer prototipo (Tabla V-3). La cátedra cumple el rol de revisión y aprobación por hito.
 
 ## **10.2. Recursos físicos y materiales**
 
@@ -1218,7 +1285,37 @@ El esfuerzo planificado ascendía a ≈ 696 horas por integrante a lo largo de 8
 
 ## **10.3. Recursos financieros**
 
-El proyecto se desarrolla sin financiamiento externo. No se contempla la contratación de infraestructura en la nube ni la adquisición de licencias (ver restricciones económicas, Capítulo III). El costo principal son las horas de trabajo de las personas involucradas, no registradas en dinero.
+El proyecto se desarrolla sin financiamiento externo. No se contempla la contratación de infraestructura en la nube ni la adquisición de licencias (ver restricciones económicas, Capítulo III). El costo principal son las horas de trabajo de las personas involucradas. Esas horas no se pagan; la Tabla X-2 las valoriza como costo de oportunidad, para dimensionar cuánto costaría el proyecto si se contratara.
+
+**Tarifa declarada.** Se toma como referencia la tabla de honorarios sugeridos del Consejo Profesional de Ciencias Informáticas de La Rioja, vigente en abril de 2026, para el rol «Analista Programador»: entre $ 99.205 y $ 124.204 por hora (CPCILAR, 2026). Se eligió ese rol porque reúne las dos funciones que cumplen los integrantes (análisis y programación). No se encontró una tabla equivalente publicada para Corrientes o Misiones, por lo que la tarifa es una referencia nacional y no regional. La tabla se actualiza cada mes por un índice del INDEC; aquí se usa el valor nominal de abril de 2026, sin actualizar.
+
+**Horas estimadas.** Las horas reales no se registraron (6.5), por lo que se usan tres estimaciones, cada una con su método:
+
+* **Mínima: 376 horas-persona.** Esfuerzo del modelo COCOMO recalculado con el tamaño real medido (5.6, Tabla V-10). Mide cuánto costaría construir un producto de ese tamaño, no cuánto se trabajó.
+* **Intermedia: 1.144 horas-persona.** Dedicación planificada de ≈ 22 horas por semana por integrante (10.1), aplicada a las 26 semanas con actividad registrada, del primer commit (2026-06-11) al 2026-12-14, para los dos integrantes. El historial de git y la actividad del tablero de Trello confirman que ambos estuvieron activos en ese período (Tabla V-3), pero no miden horas: los días sin commits (investigación, redacción fuera del repositorio, reuniones) no dejan rastro.
+* **Máxima: 1.392 horas-persona.** Estimación de origen (5.6): ≈ 696 horas por integrante en 8 meses.
+
+**Tabla X-1. Valorización del trabajo con la tarifa declarada** (montos en pesos argentinos, valor nominal de abril de 2026; son estimaciones, no costos incurridos)
+
+| Escenario | Horas-persona | A $ 99.205/h | A $ 124.204/h |
+| :---- | ----: | ----: | ----: |
+| Mínimo (COCOMO recalculado) | 376 | $ 37.301.080 | $ 46.700.704 |
+| Intermedio (plan aplicado al período activo) | 1.144 | $ 113.490.520 | $ 142.089.376 |
+| Máximo (estimación de origen) | 1.392 | $ 138.093.360 | $ 172.891.968 |
+
+**Tabla X-2. Costos del proyecto por rubro**
+
+| Rubro | Costo | Fuente o supuesto |
+| :---- | :---- | :---- |
+| Trabajo de los integrantes | Entre $ 37.301.080 y $ 172.891.968 (Tabla X-1) | Costo de oportunidad, no desembolsado |
+| Software y bibliotecas | $ 0 | Software libre (Cap. X, 10.4; licencias en el Cap. IX) |
+| Repositorio, integración continua y publicación de paquetes | $ 0 | GitHub con repositorio público: GitHub Actions y GitHub Pages sin cargo para repositorios públicos (UNVERIFIED el plan de la cuenta) |
+| Tablero de gestión | $ 0 | Trello; el plan de la cuenta no se verificó (UNVERIFIED) |
+| Equipos personales y VM | No valorizado | Equipos propios de los integrantes, previos al proyecto; no se registró su valor ni su vida útil |
+| Herramientas de IA generativa | A declarar por los autores | Suscripciones personales; el monto no consta en el repositorio |
+| Registro de marca en el INPI | $ 0 hasta la fecha | La marca no se registró (Cap. VIII, 8.4) |
+
+**Lectura.** El único costo relevante es el trabajo de los integrantes; los demás rubros son nulos o no se registraron. Si el proyecto se contratara a la tarifa declarada, el trabajo costaría entre $ 37 y $ 173 millones de pesos de abril de 2026, según el escenario. Como la diferencia entre escenarios es de casi cinco veces, la recomendación para lo que resta del proyecto es registrar las horas reales (Cap. VI, 6.7).
 
 ## **10.4. Recursos tecnológicos**
 
@@ -1271,6 +1368,26 @@ Cada oportunidad indica su fuente y su estado. Ninguna está implementada hoy sa
 
 **Riesgos de las oportunidades.** La dependencia de interfaces internas del kernel (R7), la ausencia de medición de rendimiento (R14) y la configuración exigida al usuario (BPF-LSM, Secure Boot, TPM) limitan la escalabilidad real. Ninguna oportunidad se presenta como viable sin validación propia.
 
+## **11.3. Supuestos, hipótesis y criterio para perseverar o pivotar**
+
+El modelo de la Tabla XI-1 descansa en hipótesis que no están probadas. Esta sección las enuncia, fija para cada una una métrica que obliga a decidir y el umbral que separa perseverar de pivotar, antes de tener los datos, para que el resultado no se interprete a posteriori. Se excluyen las métricas que no cambian ninguna decisión, como estrellas del repositorio, visitas o descargas sin uso.
+
+**Supuestos de partida.** Son los de la sección 2.5.1: (S1) la Steam Survey representa a los jugadores de PC en Linux; (S2) la compilación de panke refleja los datos de Valve; (S3) los títulos *Broken* o *Denied* son relevantes para los jugadores de Linux; (S4) los usuarios de Linux valoran la apertura. A ellos se suman dos supuestos técnicos: (S5) la protección que se observó en una VM con el build de pruebas se mantiene con el build de *release* en hardware físico (riesgo R11); (S6) el costo de rendimiento de Quark es aceptable para un jugador (riesgo R14).
+
+**Tabla XI-2. Hipótesis, métrica accionable y umbral de decisión**
+
+| Hipótesis | Métrica accionable | Umbral para perseverar | Señal para pivotar | Estado |
+| :---- | :---- | :---- | :---- | :---- |
+| H-D1. Hay demanda insatisfecha: el anticheat impide jugar en Linux | En la encuesta, % que responde «Sí» a haber dejado de jugar, o no haber podido jugar, un título por su anticheat (P6), entre quienes juegan multijugador en línea al menos una vez por mes (P5), y posición de «anticheat incompatible» entre las barreras (P7) | P6 «Sí» ≥ 50 % y «anticheat incompatible» entre las dos barreras más marcadas | P6 «Sí» < 25 % | Sin datos: encuesta diseñada, no publicada |
+| H-D3. La apertura es el diferencial | % de acuerdo con el ítem de apertura (O1) y su mediana frente a los ítems del mecanismo (I1 frente a I2–I5) | O1 de acuerdo ≥ 60 % y I1 no menor que la mayor de I2–I5 | O1 de acuerdo < 40 %, o I1 claramente menor que el mecanismo; o más del 50 % de acuerdo con no instalar en ninguna circunstancia un módulo de kernel de terceros (ítem R1 de la encuesta) | Sin datos |
+| R4. Hay desarrolladores dispuestos a integrar el SDK | En la encuesta para desarrolladores, acuerdo con considerar integrar un SDK anticheat abierto (D5) y con que la licencia GPLv3 sería un impedimento (D6) | Al menos un desarrollador de acuerdo en D5 | Ningún desarrollador de acuerdo en D5, o la mayoría de acuerdo con que la GPLv3 es un impedimento (D6) | Sin datos |
+| H-T1. La protección funciona fuera del entorno de prueba (S5) | Intentos de acceso a memoria bloqueados sobre intentos realizados, por vector, con control negativo, en el build de *release* sobre hardware físico | Umbral a fijar por los autores antes de medir; hoy el único dato es 10 de 10 en VM con el build de pruebas para un vector (6.4) | Que un vector validado en VM no se bloquee con el build de *release* | Sin medir |
+| H-T2. El costo de rendimiento es aceptable (S6) | Diferencia de uso de CPU y RAM, y de cuadros por segundo del juego, con y sin Quark, en el mismo equipo | Umbral a fijar por los autores antes de medir (objetivo específico 5) | Que el costo supere el umbral fijado | Sin medir |
+
+Los umbrales de las tres primeras filas son la propuesta del plan de análisis de la encuesta (`01-Project/Encuesta-Reddit.md`), pendiente de confirmar con el docente antes de publicar. Con muestreo por autoselección, el margen de error es orientativo (≈ ±10 puntos con 100 respuestas completas) y los resultados no se extrapolan a todos los usuarios de Linux (2.3).
+
+**Qué significa pivotar en cada caso.** Si H-D1 se refuta, el proyecto deja de presentarse como solución a una demanda de mercado y se sostiene como implementación de referencia abierta, con valor académico (oportunidad 11). Si H-D3 se refuta, el diferencial pasa al mecanismo y a la documentación técnica, y deja de apoyarse en la apertura. Si R4 se refuta por la licencia, se evalúa con el colaborador una licencia más permisiva solo para el SDK (Cap. VIII); ningún cambio de licencia se hace sin decisión de ambos integrantes. Si los desarrolladores de los títulos *Broken* habilitan EAC v2 o BattlEye para Linux (refutador R2 de 2.5.1), el nicho se reduce a motores y juegos abiertos como RecoilEngine. Si H-T1 o H-T2 fallan, se reduce el alcance al vector y al build que sí cumplen, y se declara el resto como limitación.
+
 # **CAPÍTULO XII — LECCIONES APRENDIDAS DEL PROYECTO**
 
 ## **12.1. Alcance y fuentes**
@@ -1310,6 +1427,8 @@ Este capítulo recoge lo que el historial del repositorio y las notas del vault 
 **12.3.7. Estimación sin recalibración.** La estimación COCOMO usa constantes del modelo intermedio y un factor de reducción de 0,15 aplicado por criterio (§5.6, nota metodológica); además, el EAF de origen (3,76) tenía un error de cálculo (el producto de los multiplicadores es 3,34). Recién en esta versión el código real se contrasta con la estimación (2.762 SLOC medidas frente a 8.000 estimadas); no hay SP reales. Lección: comparar estimado y real al cierre de cada iteración, como establece el plan preventivo de R3.
 
 **12.3.8. Encuesta y datos de mercado.** El instrumento de encuesta del Cap. II está diseñado y sin resultados; además, la serie histórica de Steam proviene de una compilación de procedencia débil. Lección: publicar el instrumento al inicio del cronograma, ya que depende de respuestas de terceros.
+
+**12.3.9. Ramas de documentación que chocan entre sí.** El 2026-12-14 cuatro ramas abiertas el mismo día agregaban entradas al final de `06-Cycles/AI-Prompt-Log.md` y chocaban en el mismo lugar al integrarse; `dev/docs` llevaba 2 commits propios sin integrar y 16 de atraso respecto de `main`. Exigir un *pull request* para la documentación frenaba cambios que no alteran el software y multiplicaba las ramas. Lección: diferenciar la integración según el tipo de cambio, con la documentación directo en `main` y el código por *pull request* revisado y con integración continua en verde (6.3). Esta decisión del autor reemplaza, para la documentación, la lección de 12.3.4.
 
 # **CAPÍTULO XIII — ENTREGABLES**
 
@@ -1587,7 +1706,7 @@ Los valores de Valve y AreWeAntiCheatYet se obtuvieron el 2026-11-25 mediante le
 
 ### II.1. Planificación
 
-Las tablas de planificación del Capítulo V (cronograma Gantt, tiempos PERT, entregables, hitos y riesgos) constituyen el detalle del cronograma. El grafo PERT con CPM no se incorpora como lámina; sus precedentes y el camino crítico constan en la Tabla V-4 y en 5.5.
+Las tablas de planificación del Capítulo V (cronograma Gantt, tiempos PERT, entregables, hitos y riesgos) constituyen el detalle del cronograma. El grafo PERT con CPM no se incorpora como lámina; sus precedentes y el camino crítico constan en la Tabla V-5 y en 5.5.
 
 ### II.2. Medición de tamaño (SLOC)
 
