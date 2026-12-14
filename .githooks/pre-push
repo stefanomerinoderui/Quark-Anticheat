@@ -1,0 +1,80 @@
+#!/bin/sh
+# pre-push: a main solo entra documentación.
+#
+# Regla del equipo (Gabriel, 2026-12-14): la documentación va directo a main,
+# sin PR; el código entra por PR. Este hook frena un push a main si algún
+# commit nuevo toca algo que no es documentación, y lista los archivos para
+# corregirlo antes de que salga (amend, o mover ese cambio a una rama y abrir
+# un PR). Pushes a otras ramas: no los mira.
+#
+# Instalar una vez por clon (activa también el pre-commit de append-only):
+#   git config core.hooksPath .githooks
+#
+# Documentación = todo lo que está bajo docs/ y cualquier archivo .md
+# (README de una carpeta incluido). Para sumar
+# otra carpeta, agregarla en permitido(). Cambiar este archivo es código: va
+# por PR.
+
+permitido() {
+	case "$1" in
+		docs/*) return 0 ;;
+		*.md) return 0 ;;
+		*) return 1 ;;
+	esac
+}
+
+remote="$1"
+cero=$(git hash-object --stdin </dev/null | tr '0-9a-f' '0')
+malos=$(mktemp) || exit 1
+trap 'rm -f "$malos"' EXIT
+fallo=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+	[ "$remote_ref" = refs/heads/main ] || continue
+
+	if [ "$local_sha" = "$cero" ]; then
+		echo "pre-push: no se borra main." >&2
+		fallo=1
+		continue
+	fi
+
+	# Base: lo que main ya tiene en el remoto. Si ese commit no está acá,
+	# se usa la copia local de main del remoto (más vieja: revisa de más).
+	base=""
+	if [ "$remote_sha" != "$cero" ] && git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+		base="$remote_sha"
+	elif git rev-parse -q --verify "refs/remotes/$remote/main" >/dev/null; then
+		base="refs/remotes/$remote/main"
+	fi
+
+	if ! commits=$(git rev-list "$local_sha" ${base:+--not "$base"}); then
+		echo "pre-push: no pude listar los commits a subir a main." >&2
+		fallo=1
+		continue
+	fi
+	for c in $commits; do
+		if [ "$(git rev-list --parents -n 1 "$c" | wc -w)" -gt 2 ]; then
+			# Merge: solo cuenta lo que difiere de todos los padres. Lo que
+			# trae cada rama se revisa en sus propios commits.
+			archivos=$(git diff-tree -r -c --no-commit-id --name-only --no-renames "$c")
+		else
+			# --no-renames lista la ruta vieja y la nueva: mover código a
+			# docs/ también cuenta como tocar código.
+			archivos=$(git diff-tree -r --root --no-commit-id --name-only --no-renames "$c")
+		fi
+		for f in $archivos; do
+			permitido "$f" || printf '%s\t%s\n' "$(git log -1 --format='%h %s' "$c")" "$f" >>"$malos"
+		done
+	done
+done
+
+if [ -s "$malos" ]; then
+	echo "pre-push: a main solo entra documentación (docs/ y archivos .md)." >&2
+	echo "Estos commits tocan otros archivos:" >&2
+	awk -F '\t' '$1 != c { c = $1; print "  " c } { print "      " $2 }' "$malos" >&2
+	echo "Corregilo antes de pushear: sacá esos archivos del commit (git commit --amend o" >&2
+	echo "git rebase -i) o llevá el cambio a una rama propia y abrí un PR. No uses --no-verify." >&2
+	fallo=1
+fi
+
+exit "$fallo"
