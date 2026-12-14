@@ -99,3 +99,13 @@ Textos de Gabriel:
 **Dónde quedó:** [[Informe-PIF-Avance]] 6.3 («Ramas desde el 2026-12-14: integración diferenciada según el tipo de cambio») y lección 12.3.9.
 
 **Pendiente:** verificar si GitHub permite rechazar *push* directos a `main` que toquen fuera de los directorios de documentación en un repositorio público de una cuenta personal, y quién puede configurarlo (el repositorio es de la cuenta de Stefano).
+
+## 2026-12-14 19:46 — Gabriel — Sin regla de GitHub: disciplina y hook antes del push
+
+**Estado:** decidido por Gabriel; resuelve el pendiente de la entrada de las 19:37.
+
+Texto de Gabriel:
+
+> El objetivo era no tener que esperar ni hacer pr con documentación así que no te apruebo eso. quedará como disciplina de nosotros y los agentes. Sí te apruebo un hook o algun script para que corran agentes siempre antes de pushear para darles tiempo de hacer ammend a los commits y no pushear nada que no sea sólo docs, directo a main
+
+Sin *ruleset* de GitHub ni controles de CI que obliguen a esperar. Según la verificación de otra sesión del 2026-12-14, GitHub no permite restringir por carpetas en este repositorio, público y de una cuenta personal. La regla queda como disciplina del equipo y de los agentes, con un *hook* `pre-push` local que bloquea un *push* a `main` con cambios fuera de la documentación; el *hook* lo arma otra sesión. Reflejado en [[Informe-PIF-Avance]] 6.3 («Cómo se hace cumplir») y 12.3.9.
