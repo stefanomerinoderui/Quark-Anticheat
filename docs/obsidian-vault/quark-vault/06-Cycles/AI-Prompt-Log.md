@@ -43,3 +43,7 @@ Sesión de terminal local, sin enlace compartible.
 ## 2026-12-10 — agent:claude-sonnet-5-5 — PR de protección al arranque y actualización de la VM
 Sesión de terminal local, sin enlace compartible.
 1. **Abrir un PR a `main` y actualizar la VM, restaurada a un estado anterior.** Resultado: PR #8 desde `feature/gameStartProtection`, con `main` mergeado. En la VM se compiló e instaló Quark (módulo de pruebas) y se recompiló RecoilEngine con la SDK actual. Verificado en la VM: el juego de prueba arranca con BPF-LSM activo, el cheat como root recibe `Permission denied`, y el motor queda protegido por el módulo.
+
+## 2026-12-14 — Claude (proyecto en claude.ai, hilo de tarea) — `agent:claude-opus-5-5` — nota sobre la firma con curvas elípticas
+Sesión de un hilo de tarea del proyecto en claude.ai, sin enlace compartible desde el repo.
+1. **"¿Qué elegiste para firmar? Usaría curvas elípticas por sus beneficios frente a RSA; documentar esa decisión y la investigación de firmas, con el primer de Cloudflare sobre ECC como punto de partida."** Luego se pidió dejar fuera de la nota todo lo que no sea firma. Resultado: `02-Technical/Firma-Curvas-Elipticas.md` (decisión ECDSA P-256 + SHA-256, qué firma y quién verifica según el código, cuentas de seguridad y tamaños, riesgo del número `k` de ECDSA, comparación con Ed25519 y RSA para el kernel, OpenSSL y TPM 2.0, preguntas de defensa y referencias APA). Rama `docs/ecc-firma-challenge` desde `main@804ac70`. Sin cambios de código.
