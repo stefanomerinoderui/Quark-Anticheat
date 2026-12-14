@@ -75,3 +75,27 @@ Texto de Gabriel:
 > metelo al repo. el repo es la fuente de verdad. nada de los documentos que generemos acá puede quedar sólo acá sin estar al repo porque el repo nos da trazabilidad de manera barata y una única fuente de conocimiento para alinearme a mi stefano y nuestros agentes llm
 
 **Consecuencias:** todo documento generado con agentes (Claude Docs, chats, notas de trabajo) se pasa al vault en Markdown, con fecha y origen. Los cinco documentos del día entraron como notas: [[Relato-Kernel-Recompilado]], [[EACv2-vs-Quark]], [[Challenge-Response-Diseno]], [[Encuesta-Reddit]] y [[Cuenta-X]].
+
+## 2026-12-14 19:37 — Gabriel — Integración diferenciada: documentación directo a main, código por PR
+
+**Estado:** decidido por Gabriel; cierra la entrada de las 18:18. Falta que Stefano lo conozca. La regla técnica en GitHub queda pendiente de verificar.
+
+Textos de Gabriel:
+
+> Sí, mergealas a main
+
+(19:34, en respuesta a la propuesta de registrar la documentación directamente en `main` y fusionar las ramas de documentación del día.)
+
+> a ese choque me referia con analizar una estrategia de ramas que no ralentice ni entorpezca porque la documentación no es necesario que pase por un PR hacia main en este proyecto
+
+(19:33.)
+
+> Agregá esta decisión de prs diferenciados a main al informe donde corresponda incluyendo por qué apareció como punto de dolor. Estaría bueno si se puede poner una regla en el repo que creo que sólo stefano puede pero verificá, de no permitir push a main a menos que solo modifique los dirs de documentación.
+
+(19:37.)
+
+**Hechos que motivaron la decisión (`agent:claude`, leídos en git el 2026-12-14):** cuatro ramas abiertas el mismo día tocaban documentación (`docs/origen-nombre-quark`, `docs/registro-2026-12-14`, `docs/ecc-firma-challenge` y `feature/attest-challenge`, esta con código y notas mezclados) y las cuatro agregaban entradas al final de [[AI-Prompt-Log]], con lo que chocaban entre sí al integrarse. `dev/docs` tenía 2 commits propios y 16 de atraso respecto de `main@804ac70`.
+
+**Dónde quedó:** [[Informe-PIF-Avance]] 6.3 («Ramas desde el 2026-12-14: integración diferenciada según el tipo de cambio») y lección 12.3.9.
+
+**Pendiente:** verificar si GitHub permite rechazar *push* directos a `main` que toquen fuera de los directorios de documentación en un repositorio público de una cuenta personal, y quién puede configurarlo (el repositorio es de la cuenta de Stefano).

@@ -51,7 +51,7 @@ Resumen · Capítulos I a XIII (secciones numeradas dentro de cada capítulo) ·
 
 **Índice de figuras.** Figura 2.1: participación de Linux en la Steam Survey (2016–2024). Figura 2.2: Windows, Linux, macOS y distribuciones Linux visibles (2016–2024). Figura 2.3: reparto de la Steam Survey por idioma (2016–2024).
 
-**Índice de tablas.** Capítulo II: tablas 2.1 a 2.3. Capítulo IV: IV-1, IV-2, IV-3. Capítulo V: V-1 a V-11. Capítulo VI: VI-1. Capítulo IX: tablas de la sección 9. Capítulo XI: XI-1. Capítulo XIII: XIII-1. Conclusiones: C-1. Anexo III: III.1 a III.4.
+**Índice de tablas.** Capítulo II: tablas 2.1 a 2.3. Capítulo IV: IV-1, IV-2, IV-3. Capítulo V: V-1 a V-12. Capítulo VI: VI-1 y VI-2. Capítulo IX: tablas de la sección 9. Capítulo X: X-1 y X-2. Capítulo XI: XI-1 y XI-2. Capítulo XIII: XIII-1. Conclusiones: C-1. Anexo III: III.1 a III.4.
 
 #
 
@@ -111,7 +111,7 @@ Un sistema anticheat es una solución de seguridad cuyo propósito es detectar y
 
 ## **1.6. Descripción detallada del Sistema**
 
-El **módulo de kernel** deniega el acceso de nivel *attach* a la memoria de los procesos protegidos y registra cada intento en el log del kernel. Opera con privilegios de kernel mediante un `kretprobe` sobre `ptrace_may_access`, de modo que resiste técnicas de evasión que explotan las limitaciones del espacio de usuario. La capacidad de mediación se completa con programas BPF-LSM, que exponen ganchos de seguridad del kernel desde eBPF sin requerir un módulo LSM compilado en el kernel (The kernel development community, 2024a); la telemetría de eventos la generan programas eBPF cargados por el servicio, máquina virtual interna del kernel que ejecuta programas verificados con bajo overhead (New Relic, 2025). Un LSM clásico no puede registrarse desde un módulo fuera del árbol, porque `security_add_hooks()` solo existe durante la inicialización y no se exporta.
+El **módulo de kernel** deniega el acceso de nivel *attach* a la memoria de los procesos protegidos y registra cada intento en el log del kernel. Opera con privilegios de kernel mediante un `kretprobe` sobre `ptrace_may_access`, de modo que resiste técnicas de evasión que explotan las limitaciones del espacio de usuario. La capacidad de mediación se completa con programas BPF-LSM, que exponen ganchos de seguridad del kernel desde eBPF sin requerir un módulo LSM compilado en el kernel (Smalley et al., s. f.); la telemetría de eventos la generan programas eBPF cargados por el servicio, máquina virtual interna del kernel que ejecuta programas verificados con bajo overhead (New Relic, 2025). Un LSM clásico no puede registrarse desde un módulo fuera del árbol, porque `security_add_hooks()` solo existe durante la inicialización y no se exporta.
 
 El **servicio en espacio de usuario** registra los procesos protegidos, ordena su protección al módulo por un canal autenticado (Netlink con firma ECDSA), carga los programas BPF, registra la telemetría y termina el proceso del juego ante una discrepancia en las variables vigiladas.
 
@@ -235,7 +235,7 @@ Los hallazgos de la investigación propia (Martínez Alarcón & Merino De Rui, 2
 
 ### 2.4.6. Movimiento de la industria: EAC para Linux v2
 
-Epic Games anunció el 2026-10-14 la reconstrucción de EAC para Linux («EAC Linux v2»). Según la prensa especializada, no instala ni carga un módulo de kernel; usa un servicio de systemd que se ejecuta mientras corre un juego protegido y programas eBPF sobre BPF-LSM que restringen el acceso de otros procesos a la memoria del juego. Los requisitos informados incluyen kernel y módulos firmados, atestación de Secure Boot, arranque medido, IOMMU, *lockdown* en modo *integrity*, kexec deshabilitado y BPF-LSM activo. Fortnite es el piloto previsto, y luego se ofrecería a otros desarrolladores; no se informó fecha de lanzamiento (Phoronix, s. f.; It's FOSS, 2026). Alcance: información de prensa sobre un anuncio; el funcionamiento interno de EAC v2 no es público y no puede observarse; se describe según la documentación pública y la investigación interna del proyecto (`proton-anticheats`).
+Epic Games anunció el 2026-10-14 la reconstrucción de EAC para Linux («EAC Linux v2»). Según la prensa especializada, no instala ni carga un módulo de kernel; usa un servicio de systemd que se ejecuta mientras corre un juego protegido y programas eBPF sobre BPF-LSM que restringen el acceso de otros procesos a la memoria del juego. Los requisitos informados incluyen kernel y módulos firmados, atestación de Secure Boot, arranque medido, IOMMU, *lockdown* en modo *integrity*, kexec deshabilitado y BPF-LSM activo. Fortnite es el piloto previsto, y luego se ofrecería a otros desarrolladores; no se informó fecha de lanzamiento (Phoronix, s. f.; Rudra, 2026). Alcance: información de prensa sobre un anuncio; el funcionamiento interno de EAC v2 no es público y no puede observarse; se describe según la documentación pública y la investigación interna del proyecto (`proton-anticheats`).
 
 ## **2.5. Análisis**
 
@@ -288,7 +288,7 @@ Para el desarrollo y las pruebas se toma como entorno vigente Nobara Linux 43 (d
 
 * **Versión y configuración del kernel de Linux del equipo anfitrión:** determina qué interfaces están disponibles y con qué comportamiento.  
 * **Distribución GNU/Linux utilizada por el usuario:** afecta la disponibilidad de herramientas, módulos y configuraciones de seguridad por defecto.  
-* **Evolución del ecosistema de soporte de Rust para módulos de kernel:** condiciona la migración futura del módulo de C a Rust; el proyecto no depende de ella en su versión actual, porque la madurez de los bindings fue insuficiente (riesgo R2). El soporte de Rust se incorporó al kernel principal en la versión 6.1 y dejó de considerarse experimental en 2025, aunque su cobertura de abstracciones internas sigue ampliándose de forma progresiva (Ojeda, 2025; The kernel development community, 2024b).  
+* **Evolución del ecosistema de soporte de Rust para módulos de kernel:** condiciona la migración futura del módulo de C a Rust; el proyecto no depende de ella en su versión actual, porque la madurez de los bindings fue insuficiente (riesgo R2). El soporte de Rust se incorporó al kernel principal en la versión 6.1 y dejó de considerarse experimental en 2025, aunque su cobertura de abstracciones internas sigue ampliándose de forma progresiva (Ojeda, 2025; The kernel development community, s. f.).  
 * **Técnicas de trampa utilizadas por el software adversario:** el proyecto identifica y cubre un conjunto acotado; pueden surgir nuevas técnicas fuera del alcance.  
 * **Videojuego seleccionado como caso de prueba:** sus características técnicas condicionan la forma de implementar y validar la interfaz de integración.
 
@@ -395,7 +395,7 @@ El tamaño del segmento se estima como rango con una fórmula simple, usando sol
 
 - **s = 3,95 %** (octubre de 2026; Valve, 2026). La compilación 2016–2024 (panke, 2024) es otra fuente y no se mezcla en la fórmula.
 - **U, escenario bajo = 132 millones**: usuarios activos mensuales a fin de 2021 (GamingOnLinux, 2022, que reproduce el informe anual de Valve).
-- **U, escenario alto ≈ 210 millones**: el escenario bajo escalado por la razón entre el récord de usuarios simultáneos de octubre de 2026 (43,5 millones; Dot Esports, 2026) y el de 2021 (27,4 millones; GamingOnLinux, 2022): 132 × 43,5 / 27,4 ≈ 210 millones.
+- **U, escenario alto ≈ 210 millones**: el escenario bajo escalado por la razón entre el récord de usuarios simultáneos de octubre de 2026 (43,5 millones; Banerjee, 2026) y el de 2021 (27,4 millones; GamingOnLinux, 2022): 132 × 43,5 / 27,4 ≈ 210 millones.
 
 **Resultado.** Escenario bajo: 132 × 0,0395 ≈ 5,2 millones. Escenario alto: 210 × 0,0395 ≈ 8,3 millones. Rango: **entre 5 y 8 millones de usuarios mensuales de Steam en Linux**, redondeado.
 
@@ -673,7 +673,7 @@ Se identifican quince riesgos: los siete primeros se planificaron, los siete sig
 
 ## **5.9. Descripción del MVP**
 
-El Producto Mínimo Viable es un prototipo funcional compuesto por el módulo de kernel (C), el servicio en espacio de usuario (Rust) y el SDK (C), integrado con RecoilEngine. Impide el acceso externo a la memoria del proceso protegido por `ptrace`, `/proc/<pid>/mem` y `process_vm_*`, bloquea la carga de programas BPF de *tracing* y se autoprotege. Se valida en una VM con el build de pruebas. No incluye SDK de servidor ni medición de rendimiento. El MVP se congela en `Dev@35c6031`; la rama `feature/gameStartProtection` (`2b088ab`) es trabajo adicional sin integrar. Su descripción detallada está en el Capítulo IX y en el Anexo III.
+El Producto Mínimo Viable es un prototipo funcional compuesto por el módulo de kernel (C), el servicio en espacio de usuario (Rust) y el SDK (C), integrado con RecoilEngine. Impide el acceso externo a la memoria del proceso protegido por `ptrace`, `/proc/<pid>/mem` y `process_vm_*`, bloquea la carga de programas BPF de *tracing* y se autoprotege. Se valida en una VM con el build de pruebas. No incluye SDK de servidor ni medición de rendimiento. El MVP se congela en `Dev@35c6031`; la rama `feature/gameStartProtection` (`2b088ab`) era trabajo adicional y se integró a `main` el 2026-12-10 con el PR #8 (`804ac70`), después del tag `v0.1.0` (13.1). Su descripción detallada está en el Capítulo IX y en el Anexo III.
 
 # **CAPÍTULO VI — METODOLOGÍAS DE GESTIÓN**
 
@@ -698,7 +698,7 @@ La gestión de la configuración se apoya en el sistema de control de versiones 
 
 **Por qué apareció como punto de dolor.** El 2026-12-14 se abrieron cuatro ramas en pocas horas que tocaban documentación: `docs/origen-nombre-quark`, `docs/registro-2026-12-14`, `docs/ecc-firma-challenge` y `feature/attest-challenge`, esta última con código y notas mezclados. Las cuatro agregaban entradas al final del mismo archivo, `06-Cycles/AI-Prompt-Log.md`, por lo que cada integración chocaba con las demás en el mismo lugar. Además, `dev/docs` tenía 2 commits propios sin integrar y 16 commits de atraso respecto de `main@804ac70`; entre su último commit (2026-11-26) y esa fecha no se aplicaron correcciones del informe (6.7). Pasar la documentación por un *pull request* agregaba una espera de revisión a cambios que no alteran el software que se ejecuta, y esa espera multiplicaba las ramas abiertas. El código mantiene el *pull request* porque un error allí sí afecta al módulo, al demonio o a los paquetes que se publican. Las decisiones constan en `06-Cycles/Registro-Decisiones-2026-12-14.md`.
 
-**Regla en el repositorio (pendiente).** El autor pidió evaluar si GitHub puede impedir los *push* directos a `main` salvo cuando solo modifican directorios de documentación. Queda pendiente verificar si la función existe para un repositorio público de una cuenta personal y quién puede configurarla; el repositorio pertenece a la cuenta del colaborador, por lo que en principio solo él administra su configuración (UNVERIFIED). Mientras no exista esa regla, la separación se cumple por acuerdo entre los integrantes.
+**Regla en el repositorio (pendiente).** El autor pidió evaluar si GitHub puede impedir los *push* directos a `main` salvo cuando solo modifican directorios de documentación. Queda pendiente verificar si la función existe para un repositorio público de una cuenta personal y quién puede configurarla; el repositorio pertenece a la cuenta del colaborador, por lo que en principio solo él administra su configuración (UNVERIFIED). Mientras no exista esa regla, la separación se cumple por acuerdo entre los integrantes; al 2026-12-14 el colaborador todavía no la confirmó.
 
 **Versiones y regla de entrega.** Cada versión se identifica con un tag `vX.Y.Z` sobre `main`. Al subir un tag `v*`, el mismo flujo firma los paquetes, los adjunta a un *release* de GitHub y publica un repositorio de pacman firmado en GitHub Pages. El primer tag es `v0.1.0`, sobre `84335fb` (2026-11-26), y su corrida (#4) terminó bien. La regla de entrega, fijada por el autor el 2026-12-14, es:
 
@@ -1287,7 +1287,7 @@ El esfuerzo planificado ascendía a ≈ 696 horas por integrante a lo largo de 8
 
 El proyecto se desarrolla sin financiamiento externo. No se contempla la contratación de infraestructura en la nube ni la adquisición de licencias (ver restricciones económicas, Capítulo III). El costo principal son las horas de trabajo de las personas involucradas. Esas horas no se pagan; la Tabla X-2 las valoriza como costo de oportunidad, para dimensionar cuánto costaría el proyecto si se contratara.
 
-**Tarifa declarada.** Se toma como referencia la tabla de honorarios sugeridos del Consejo Profesional de Ciencias Informáticas de La Rioja, vigente en abril de 2026, para el rol «Analista Programador»: entre $ 99.205 y $ 124.204 por hora (CPCILAR, 2026). Se eligió ese rol porque reúne las dos funciones que cumplen los integrantes (análisis y programación). No se encontró una tabla equivalente publicada para Corrientes o Misiones, por lo que la tarifa es una referencia nacional y no regional. La tabla se actualiza cada mes por un índice del INDEC; aquí se usa el valor nominal de abril de 2026, sin actualizar.
+**Tarifa declarada.** Se toma como referencia la tabla de honorarios sugeridos del Consejo Profesional de Ciencias Informáticas de La Rioja, vigente en abril de 2026, para el rol «Analista Programador»: entre $ 99.205 y $ 124.204 por hora (Consejo Profesional de Ciencias Informáticas de La Rioja [CPCILAR], 2026). Se eligió ese rol porque reúne las dos funciones que cumplen los integrantes (análisis y programación). No se encontró una tabla equivalente publicada para Corrientes o Misiones, por lo que la tarifa es una referencia nacional y no regional. La tabla se actualiza cada mes por un índice del INDEC; aquí se usa el valor nominal de abril de 2026, sin actualizar.
 
 **Horas estimadas.** Las horas reales no se registraron (6.5), por lo que se usan tres estimaciones, cada una con su método:
 
@@ -1434,25 +1434,35 @@ Este capítulo recoge lo que el historial del repositorio y las notas del vault 
 
 ## **13.1. Código fuente del proyecto**
 
-Módulo de kernel (C, `kernel/`), servicio en espacio de usuario (Rust, `quark_daemon/`), SDK (C, `sdk/`), programas eBPF (C, `quark_daemon/src/bpf/`), cliente de control `quark_cli` (C), herramientas de prueba (juego simulado `game_target/`, atacante `cheat/`, scripts de VM), unidades systemd (`quark_daemon/systemd/`) y scripts de instalación (`tooling/install.sh`, solo en la rama `feature/gameStartProtection`, sin integrar). Se alojan en el repositorio `Quark-Anticheat`, rama `Dev` (commit `35c6031`); el submódulo `RecoilEngine` contiene la integración con el motor. El repositorio, la titularidad y las ramas se detallan en el Anexo III.
+Módulo de kernel (C, `kernel/`), servicio en espacio de usuario (Rust, `quark_daemon/`), SDK (C, `sdk/`), programas eBPF (C, `quark_daemon/src/bpf/`), cliente de control `quark_cli` (C), herramientas de prueba (juego simulado `game_target/`, atacante `cheat/`, scripts de VM), unidades systemd (`quark_daemon/systemd/`), script de instalación (`tooling/install.sh`) y empaquetado para Arch Linux (`packaging/arch/`, con módulo DKMS). Se alojan en el repositorio `Quark-Anticheat`, rama `main`; el submódulo `RecoilEngine` contiene la integración con el motor. El repositorio, la titularidad y las ramas se detallan en el Anexo III.
 
-**Repositorio oficial y versión entregada.** Repositorio `https://github.com/stefanomerinoderui/Quark-Anticheat`: código en la rama `Dev`, versión congelada en el commit `35c6031` (2026-11-05); documentación y licencia GNU GPLv3 (archivo `LICENSE`) en la rama `dev/docs`. La versión entregada se identifica por commit y no por etiqueta (UNVERIFIED que exista una etiqueta). El procedimiento de construcción, instalación y arranque consta en el Anexo III.5, que cumple la función de manual de despliegue porque `Dev` no contiene uno propio. El submódulo `RecoilEngine` apunta a `https://github.com/Billones142/RecoilEngine.git`.
+**Repositorio oficial y versión entregada.** Repositorio `https://github.com/stefanomerinoderui/Quark-Anticheat`, público, bajo licencia GNU GPLv3 (archivo `LICENSE` en `main` desde el commit `82f0e4d`, 2026-11-25). Desde el 2026-12-14 la rama `Dev` ya no existe y `main` reúne código y documentación (6.3). Las versiones se identifican con tags `vX.Y.Z` sobre `main`:
+
+* **`v0.1.0`**, sobre el commit `84335fb` (2026-11-26). Incluye el código de `Dev@35c6031` y el empaquetado con integración continua. Al subir el tag, el flujo «Arch packages» (corrida #4, terminada bien) firmó los paquetes, los adjuntó a un *release* de GitHub y publicó un repositorio de pacman firmado en GitHub Pages; la instalación desde ese repositorio consta en `QUICKSTART.md`. No incluye la protección al arranque del juego ni `tooling/install.sh`, que entraron después con el PR #8.
+* **Próximo tag (`v0.2.0`, pendiente).** Lo crean los integrantes sobre un commit de `main` posterior a `804ac70`, que incluye el PR #8. No existe al 2026-12-14.
+
+Se entrega el tag más reciente; si a último momento ese tag no funciona y uno anterior sí, se presentan los dos (regla de entrega, 6.3). El procedimiento de construcción, instalación y arranque consta en `QUICKSTART.md` (paquetes) y en el Anexo III.5 (desde el código), que cumplen la función de manual de despliegue. El submódulo `RecoilEngine` apunta a `https://github.com/Billones142/RecoilEngine.git`, rama `quark-anticheat-integration`.
 
 ## **13.2. Documentación**
 
-**Tabla XIII-1. Documentación entregable y estado al 2026-11-25**
+**Tabla XIII-1. Documentación y gestión entregables, estado al 2026-12-14**
 
 | Entregable | Estado | Ubicación |
 | :---- | :---- | :---- |
 | Documento de diseño preliminar (E1.4) | Parcial: las decisiones constan en fuentes dispersas; el documento como tal no consta | Vault (`Risk-Register`, `Features`), `docs/contexto_proyecto.md` |
 | Diagramas y diseño de arquitectura (E2.3) | Existe, en forma tabular | Capítulo IX; `Architecture-Overview` |
-| Prototipo funcional integrado con un videojuego de código abierto (MVP) | Existe; alcance VM y build de pruebas | `Dev@35c6031`; Anexo III |
+| Prototipo funcional integrado con un videojuego de código abierto (MVP) | Existe; alcance VM y build de pruebas | Tag `v0.1.0` (`84335fb`) y `main`; Anexo III |
+| Paquetes instalables y repositorio de pacman | Existe para `v0.1.0` | *Release* de GitHub del tag `v0.1.0`; repositorio de pacman en GitHub Pages; `QUICKSTART.md` |
 | Informe de validación con tasas de detección y falsos positivos | No existe; existe el informe de capturas con 10/10, 5/5 y control negativo | `Capture-findings-2026-08-29` |
 | Medición del overhead de CPU y RAM | No existe | — |
-| Documentación técnica | Existe | `docs/features.md`, `docs/vm_test_environment.md`, `docs/log_messages.md`, `docs/funcionamiento_codigo.md` (en `Dev`); vault |
+| Documentación técnica | Existe | `docs/features.md`, `docs/vm_test_environment.md`, `docs/log_messages.md`, `docs/funcionamiento_codigo.md` (en `main`); vault |
 | Investigación comparada de anticheats bajo Proton | Existe | Repositorio `proton-anticheats`; `Proton-Anticheat-Research` |
+| Tablero de gestión del proyecto | Existe, público | Trello, tablero «Quark-anticheat»: `https://trello.com/b/WrORjzgJ/quark-anticheat` |
+| Registro de decisiones y de uso de IA | Existe | `06-Cycles/Registro-Decisiones-2026-12-14.md`, `06-Cycles/AI-Prompt-Log.md`; declaración al final de este informe |
 | Informe del PIF (este documento) | Presente, con los apartados pendientes declarados | `Informe-PIF-Avance.md`; `sh tooling/build_informe.sh` |
 | Material de defensa | En curso | — |
+
+**Tablero de gestión.** El tablero de Trello se creó el 2026-07-08 y es público. Sus listas siguen el flujo de trabajo: *Backlog*, *Backlog - Sprint actual*, *Haciendo*, *verificando* y una lista *Hecho* por sprint (semanas 2026-W39, W42 y W51). Al 2026-12-14 tiene 51 tarjetas (34 abiertas y 17 archivadas), entre ellas las 25 tarjetas E1.1 a E4.4 del plan del Cap. V. El tablero es la planificación; el repositorio es la fuente de verdad de los resultados, y cada tarjeta terminada enlaza su evidencia en el repositorio (definición de terminado, 6.6).
 
 # **CONCLUSIONES DEL PROYECTO**
 
@@ -1493,7 +1503,7 @@ El relevamiento muestra que Easy Anti-Cheat para Linux v2 adopta BPF-LSM sin mó
 
 ## **C.6. Trabajo pendiente**
 
-1. Congelar un candidato a versión (`rc-1`) y registrar `git_commit` y `git_branch` en cada captura; decidir las ramas `feature/gameStartProtection` y `dev/docs`.
+1. Crear el tag `v0.2.0` sobre `main` (incluye el PR #8) y registrar `git_commit` y `git_branch` en cada captura; decidir la rama `dev/docs`, con 2 commits propios sin integrar.
 2. Corregir el harness y re-capturar.
 3. Medir el overhead y calcular detección y falsos positivos sobre una lista cerrada de casos (ataque por `/proc/pid/mem`, `ptrace`, `process_vm_*`, carga de BPF, `LD_PRELOAD`, lecturas legítimas como `ps` y `htop`).
 4. Probar evasión y el build de *release* en hardware físico.
@@ -1543,8 +1553,9 @@ Este apartado cumple la cláusula de cátedra sobre uso de IA generativa y el Ar
 11. Esta declaración y su registro de sesiones (2026-12-14).
 12. Investigación documental (2026-12-14): reconstrucción con fuentes fechadas de la idea temprana de un kernel recompilado y comparación de las decisiones de diseño de Quark con EAC Linux v2.
 13. Comunicación y registro (2026-12-14): textos para la cuenta de X, sin publicar; paso de los documentos del día al vault y registro de decisiones.
+14. Observaciones de la reentrega 1 (2026-12-14): reparto de actividades por integrante, riesgo de pérdida de un integrante, definición de terminado, retrospectiva, costos con tarifa declarada, hipótesis con umbral de decisión, entregables con licencia, tag y tablero, referencias bibliográficas y logo y tipografía de la carátula.
 
-**Reparto entre el autor y la herramienta.** La herramienta lee las fuentes indicadas, propone cambios y redacta borradores. El autor define cada pedido, aporta los datos que la herramienta no puede obtener (el origen del nombre, la búsqueda en el INPI y sus capturas, las decisiones de proceso), aprueba los cambios en el tablero compartido antes de que se apliquen y responde por el contenido final. Desde el 2026-12-14, los cambios de la herramienta en el repositorio quedan en ramas cortas y entran a `main` por pull request que abre el autor. Las publicaciones y los contactos externos (encuesta, moderadores, correos) los realiza el autor.
+**Reparto entre el autor y la herramienta.** La herramienta lee las fuentes indicadas, propone cambios y redacta borradores. El autor define cada pedido, aporta los datos que la herramienta no puede obtener (el origen del nombre, la búsqueda en el INPI y sus capturas, las decisiones de proceso), aprueba los cambios en el tablero compartido antes de que se apliquen y responde por el contenido final. Desde el 2026-12-14, los cambios de documentación de la herramienta se registran directamente en `main` y los de código entran por una rama corta y un pull request que revisa el otro integrante (6.3). Las publicaciones y los contactos externos (encuesta, moderadores, correos) los realiza el autor.
 
 **Cómo se verificó.**
 
@@ -1563,7 +1574,7 @@ Este apartado cumple la cláusula de cátedra sobre uso de IA generativa y el Ar
 
 - Desarrollo del código: `https://claude.ai/code/session_01JeTq4KYFDuzr41fQnUoCfQ` (trailer `Claude-Session` de los 11 commits indicados).
 - Sesiones de terminal de Claude Code (2026-11-25, 2026-11-26 y 2026-12-10): no existe enlace, porque se ejecutaron en una terminal local, sin una conversación compartible. Su contenido consta en el registro resumido indicado arriba.
-- Sesiones de Claude Duet (desde 2026-12-14): no se dispone de un enlace compartible de la conversación; los pedidos se transcriben en el registro de sesiones. Los documentos producidos tienen enlace propio, indicado en cada entrada.
+- Sesiones de Claude Duet (desde 2026-12-14): no se dispone de un enlace compartible de la conversación; los pedidos se transcriben en el registro de sesiones. Los documentos producidos tienen enlace propio, indicado en cada entrada. Esos enlaces (`https://claude.ai/artifact/...`) son privados de la cuenta del autor hasta que él los comparta; compartirlos para que el tribunal pueda abrirlos queda pendiente del autor.
 
 **Alcance de la declaración.** Se declara el uso de Claude Code y de Claude a través de Claude Duet. UNVERIFIED si los integrantes usaron otras herramientas de IA generativa; en ese caso los autores las agregan aquí.
 
@@ -1585,12 +1596,16 @@ Este apartado cumple la cláusula de cátedra sobre uso de IA generativa y el Ar
 14. **2026-12-14, 18:46 a 18:53 — Claude Duet — versión entregada, tags y CI.** Pedidos: «explicame esa disyuntiva, no recuerdo haber leído eso en el informe. explica cómo y qué hacen los tags como están configurados ahora en el repo también» y «el tag que se entrega siempre es el más reciente. en caso de que a último momento un tag más reciente no ande y uno más viejo sí, se presentan los dos [...]». Resultado: regla de entrega y estado del CI en `Registro-Decisiones-2026-12-14`. Verificación: corridas de GitHub Actions cotejadas con la API de GitHub. Enlace: no hay enlace compartible.
 15. **2026-12-14, 18:56 — Claude Duet — documentos del día al repositorio.** Pedido: «metelo al repo. el repo es la fuente de verdad. nada de los documentos que generemos acá puede quedar sólo acá sin estar al repo porque el repo nos da trazabilidad de manera barata y una única fuente de conocimiento para alinearme a mi stefano y nuestros agentes llm». Resultado: rama `docs/registro-2026-12-14` con las notas del día, el registro de decisiones y la regla «el repositorio es la fuente de verdad» en `AGENTS.md`. Verificación: `check_append_only.py --worktree` sin violaciones. Enlace: no hay enlace compartible.
 
+16. **2026-12-14, 19:29 a 19:37 — Claude Duet — observaciones de la reentrega 1 que no requieren al autor.** Pedidos: «Sí, arrancá», en respuesta a un plan propuesto por Claude que enumeraba las observaciones; «Puse en mi drive el png del logo de la UCP, "imagotipo-ucp.png" en mi unidad>Universidad»; «Sí, mergealas a main», en respuesta a la propuesta de registrar la documentación directamente en `main`; y «Agregá esta decisión de prs diferenciados a main al informe donde corresponda incluyendo por qué apareció como punto de dolor. Estaría bueno si se puede poner una regla en el repo que creo que sólo stefano puede pero verificá, de no permitir push a main a menos que solo modifique los dirs de documentación.» Resultado: Tabla V-3 de actividades por integrante, riesgo R15, integración diferenciada y regla de entrega en 6.3, definición de terminado (6.6) y retrospectiva (6.7) como propuestas, Tablas X-1 y X-2 de costos, Tabla XI-2 de hipótesis y umbrales, Cap. XIII con licencia, tag `v0.1.0` y tablero, lección 12.3.9, corrección de referencias y logo de la UCP con selección de fuente en `tooling/build_informe.sh`. Verificación: datos de actividad tomados del historial de git y de la actividad del tablero de Trello; tarifa leída en la tabla del CPCILAR; referencias abiertas una por una el 2026-12-14; `check_append_only.py` sin violaciones; el PDF no se generó porque el entorno de la herramienta no tiene tectonic ni xelatex. La regla de GitHub por carpetas queda sin verificar. Enlace: no hay enlace compartible; evidencia en los commits «Informe: observaciones de la reentrega 1».
+
 **Sesiones posteriores a esta versión.** Cada sesión nueva agrega una entrada numerada al final del registro de sesiones, con el mismo formato (fecha y hora, herramienta y tema; pedido textual del autor; resultado; verificación; enlace o evidencia), y la misma entrada en `AI-Prompt-Log.md`. Un pedido que no tiene texto propio del autor se indica como tal. Si una sesión no tiene enlace compartible, se declara así.
 
 
 # **Bibliografía**
 
 AreWeAntiCheatYet. (2026). *Are We Anti-Cheat Yet?* Recuperado el 25 de noviembre de 2026, de [https://areweanticheatyet.com/](https://areweanticheatyet.com/)
+
+Banerjee, R. (2026, 12 de octubre). *Steam hits new all-time record with 43.5 million concurrent users*. Dot Esports. Recuperado el 14 de diciembre de 2026, de [https://dotesports.com/general/news/steam-all-time-record-43-5-million-concurrent-users](https://dotesports.com/general/news/steam-all-time-record-43-5-million-concurrent-users)
 
 Boehm, B. W. (1981). *Software engineering economics*. Prentice-Hall.
 
@@ -1602,9 +1617,9 @@ CERN. (s. f.-a). *Proton*. CERN Open Data Portal, glosario. Recuperado el 14 de 
 
 CERN. (s. f.-b). *Quark*. CERN Open Data Portal, glosario. Recuperado el 14 de diciembre de 2026, de [https://opendata.cern.ch/glossary/Quark](https://opendata.cern.ch/glossary/Quark)
 
-Dot Esports. (2026, octubre). *Steam all-time record 43.5 million concurrent users* \[Título tomado de la URL; autor y día no verificados\]. Recuperado el 25 de noviembre de 2026, de [https://dotesports.com/general/news/steam-all-time-record-43-5-million-concurrent-users](https://dotesports.com/general/news/steam-all-time-record-43-5-million-concurrent-users)
+Consejo Profesional de Ciencias Informáticas de La Rioja [CPCILAR]. (2026). *Tabla de honorarios sugerida, abril 2026*. Recuperado el 14 de diciembre de 2026, de [https://cpcilar.org.ar/wp-content/uploads/2026/05/TablaHonorariosAbril2026-3.pdf](https://cpcilar.org.ar/wp-content/uploads/2026/05/TablaHonorariosAbril2026-3.pdf)
 
-Epic Online Services. (2021, 23 de septiembre). *Epic Online Services launches anti-cheat support for Linux, Mac and Steam Deck*. [https://onlineservices.epicgames.com/en-US/news/epic-online-services-launches-anti-cheat-support-for-linux-mac-and-steam-deck](https://onlineservices.epicgames.com/en-US/news/epic-online-services-launches-anti-cheat-support-for-linux-mac-and-steam-deck) (contenido tomado de resúmenes de búsqueda; la página exigió autenticación)
+Epic Online Services. (2021, 23 de septiembre). *Epic Online Services launches anti-cheat support for Linux, Mac and Steam Deck*. [https://onlineservices.epicgames.com/en-US/news/epic-online-services-launches-anti-cheat-support-for-linux-mac-and-steam-deck](https://onlineservices.epicgames.com/en-US/news/epic-online-services-launches-anti-cheat-support-for-linux-mac-and-steam-deck). Recuperado el 14 de diciembre de 2026.
 
 GamingOnLinux. (2021a, 24 de septiembre). *BattlEye confirms Linux support for Steam Deck will be opt-in like Easy Anti-Cheat*. [https://www.gamingonlinux.com/2021/09/battleye-confirms-linux-support-for-steam-deck-will-be-opt-in-like-easy-anti-cheat](https://www.gamingonlinux.com/2021/09/battleye-confirms-linux-support-for-steam-deck-will-be-opt-in-like-easy-anti-cheat)
 
@@ -1614,29 +1629,29 @@ GamingOnLinux. (2022, marzo). *Steam had a massive year in 2021 with 132 million
 
 GamingOnLinux. (2024a, 11 de abril). *Riot Games talk Vanguard anti-cheat for League of Legends and why it's a no for Linux*. [https://www.gamingonlinux.com/2024/04/riot-games-talk-vanguard-anti-cheat-for-league-of-legends-and-why-its-a-no-for-linux](https://www.gamingonlinux.com/2024/04/riot-games-talk-vanguard-anti-cheat-for-league-of-legends-and-why-its-a-no-for-linux)
 
-GamingOnLinux. (2024b, septiembre). *Grand Theft Auto V gets BattlEye anti-cheat, breaks online play on Steam Deck / Linux*. [https://www.gamingonlinux.com/2024/09/grand-theft-auto-v-gets-battleye-anti-cheat-breaks-online-play-on-steam-deck-linux/](https://www.gamingonlinux.com/2024/09/grand-theft-auto-v-gets-battleye-anti-cheat-breaks-online-play-on-steam-deck-linux/) (descripción tomada del resumen de búsqueda)
+GamingOnLinux. (2024b, 17 de septiembre). *Grand Theft Auto V gets BattlEye anti-cheat, breaks online play on Steam Deck / Linux*. Recuperado el 14 de diciembre de 2026, de [https://www.gamingonlinux.com/2024/09/grand-theft-auto-v-gets-battleye-anti-cheat-breaks-online-play-on-steam-deck-linux/](https://www.gamingonlinux.com/2024/09/grand-theft-auto-v-gets-battleye-anti-cheat-breaks-online-play-on-steam-deck-linux/)
 
 GamingOnLinux. (2026, mayo). *Anti-cheat check — which competitive games actually work on Linux?* [https://www.gamingonlinux.com/guides/view/anticheat-check-which-competitive-games-actually-work-on-linux/](https://www.gamingonlinux.com/guides/view/anticheat-check-which-competitive-games-actually-work-on-linux/)
 
-It's FOSS. (2026). *Epic Games wants Linux gamers. It's rebuilding EAC for Fortnite.* Recuperado el 25 de noviembre de 2026, de [https://itsfoss.com/news/epic-games-linux-anti-cheat-fortnite/](https://itsfoss.com/news/epic-games-linux-anti-cheat-fortnite/)
-
-Martínez Alarcón, G. S., & Merino De Rui, S. N. (2026). *proton-anticheats* \[Repositorio de investigación\]. URL: pendiente de aportar.
+Martínez Alarcón, G. S., & Merino De Rui, S. N. (2026). *proton-anticheats* \[Repositorio de investigación no publicado; último commit `cc5078e`, 13 de noviembre de 2026\].
 
 New Relic. (2025, 3 de junio). *What is eBPF, and why does it matter for observability?* [https://newrelic.com/blog/observability/what-is-ebpf](https://newrelic.com/blog/observability/what-is-ebpf)
 
-Ojeda, M. (2025, 12 de diciembre). *rust: conclude the Rust experiment* \[Mensaje en lista de correo\]. Linux Kernel Mailing List. [https://lkml.iu.edu/hypermail/linux/kernel/2512.1/06411.html](https://lkml.iu.edu/hypermail/linux/kernel/2512.1/06411.html)
+Ojeda, M. (2025, 12 de diciembre). *[PATCH] rust: conclude the Rust experiment* \[Mensaje en lista de correo\]. Linux Kernel Mailing List. Recuperado el 14 de diciembre de 2026, de [https://lkml.iu.edu/hypermail/linux/kernel/2512.1/06411.html](https://lkml.iu.edu/hypermail/linux/kernel/2512.1/06411.html)
 
 Osterwalder, A., & Pigneur, Y. (2010). *Business model generation*. Wiley.
 
-panke. (2024, 8 de diciembre). *Compilación de la Steam Hardware & Software Survey, 2016–2024* \[Nota; título y URL exactos: pendiente de aportar\]. note.com. (Datos copiados de Reddit sin verificación; carga manual desde julio de 2024.)
+panke \[@panke219\]. (2024, 8 de diciembre). *『Steamハードウェア＆ソフトウェア 調査』の過去のデータ* \[Datos históricos de la Steam Hardware & Software Survey\]. note. Recuperado el 14 de diciembre de 2026, de [https://note.com/panke/n/nea4c96d2f8d2](https://note.com/panke/n/nea4c96d2f8d2) (según la nota, datos copiados de Reddit sin verificación y carga manual desde julio de 2024).
 
 Phoronix. (s. f.). *Epic Games to improve Easy Anti-Cheat on Linux with anti-cheat systemd service & eBPF.* Recuperado el 25 de noviembre de 2026, de [https://phoronix.com/news/Easy-Anti-Cheat-Better-Linux](https://phoronix.com/news/Easy-Anti-Cheat-Better-Linux)
 
+Rudra, S. (2026, 15 de octubre). *Epic Games wants Linux gamers. It's rebuilding EAC for Fortnite*. It's FOSS. Recuperado el 14 de diciembre de 2026, de [https://itsfoss.com/news/epic-games-linux-anti-cheat-fortnite/](https://itsfoss.com/news/epic-games-linux-anti-cheat-fortnite/)
+
 Schwaber, K., & Sutherland, J. (2020). *The Scrum Guide: The definitive guide to Scrum — The rules of the game.* [https://scrumguides.org/](https://scrumguides.org/)
 
-The kernel development community. (2024a). *Linux Security Modules: General security hooks for Linux.* The Linux Kernel documentation. [https://www.kernel.org/doc/html/latest/security/lsm.html](https://www.kernel.org/doc/html/latest/security/lsm.html)
+Smalley, S., Fraser, T., & Vance, C. (s. f.). *Linux Security Modules: General security hooks for Linux*. The Linux Kernel documentation (versión 7.4.0-rc7). Recuperado el 14 de diciembre de 2026, de [https://www.kernel.org/doc/html/latest/security/lsm.html](https://www.kernel.org/doc/html/latest/security/lsm.html)
 
-The kernel development community. (2024b). *Rust.* The Linux Kernel documentation. [https://www.kernel.org/doc/html/latest/rust/](https://www.kernel.org/doc/html/latest/rust/)
+The kernel development community. (s. f.). *Rust*. The Linux Kernel documentation (versión 7.4.0-rc7). Recuperado el 14 de diciembre de 2026, de [https://www.kernel.org/doc/html/latest/rust/](https://www.kernel.org/doc/html/latest/rust/)
 
 United States Patent and Trademark Office. (2024). *Nice Agreement twelfth edition, version 2024: General remarks, class headings and explanatory notes*. [https://www.uspto.gov/trademarks/trademark-updates-and-announcements/nice-agreement-twelfth-edition-version-2024-general](https://www.uspto.gov/trademarks/trademark-updates-and-announcements/nice-agreement-twelfth-edition-version-2024-general)
 
@@ -1646,7 +1661,7 @@ Valve Corporation. (s. f.-b). *Steam's Proton support for Windows games*. Steamw
 
 Valve Corporation. (2026). *Steam Hardware & Software Survey: October 2026.* Recuperado el 25 de noviembre de 2026, de [https://store.steampowered.com/hwsurvey/](https://store.steampowered.com/hwsurvey/)
 
-Valve Developer Community. (s. f.). *Valve Anti-Cheat*. [https://developer.valvesoftware.com/wiki/Valve_Anti-Cheat](https://developer.valvesoftware.com/wiki/Valve_Anti-Cheat) (contenido tomado de resumen de búsqueda)
+Valve Developer Community. (s. f.). *Valve Anti-Cheat*. Recuperado el 14 de diciembre de 2026, de [https://developer.valvesoftware.com/wiki/Valve_Anti-Cheat](https://developer.valvesoftware.com/wiki/Valve_Anti-Cheat)
 
 Wikipedia. (2026a). *Kernel-level anti-cheat.* [https://en.wikipedia.org/wiki/Kernel-level\_anti-cheat](https://en.wikipedia.org/wiki/Kernel-level_anti-cheat)
 
