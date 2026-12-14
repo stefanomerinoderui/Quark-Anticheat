@@ -9,7 +9,7 @@ updated: 2026-12-14
 
 Rama `feature/attest-challenge`. Implementa la variante A del diseño (Claude Doc "Quark: diseño de challenge-response servidor-cliente", 2026-12-14): el servidor del juego manda un nonce, la máquina del cliente firma un reporte con su clave y el servidor lo verifica. Reemplaza, cuando se integre en el motor, la confianza en el byte `quarkActive` de `NETMSG_ATTEMPTCONNECT`, que el cliente puede poner en 1 sin tener Quark.
 
-Estado: código y pruebas unitarias en la rama. **Todavía no está integrado en RecoilEngine** y el módulo de kernel no se compiló ni se probó con este cambio (ver "Qué falta").
+Estado: código y pruebas unitarias en la rama. Integrado en RecoilEngine en la rama `quark-attest-challenge` del fork (ver "Integración en RecoilEngine"). El módulo de kernel no se compiló ni se probó con este cambio, y el motor no se compiló completo (ver "Qué falta").
 
 ## Cadena
 
@@ -94,9 +94,24 @@ Demo de red (`make attest-demo`): `tooling/attest-demo/quark_attest_server` y `q
 6. Ataques: `--replay`, `--flip-flag`, `--delay-ms 4000` y `--forge-key <otra clave>` deben ser rechazados.
 7. Sin módulo cargado: el cliente no arranca (`quark_sdk_init` falla), como hoy.
 
+## Integración en RecoilEngine
+
+Fork `Billones142/RecoilEngine`, rama `quark-attest-challenge` desde `quark-anticheat-integration@e5017db`. Commits `469a9ee` (copia de la SDK) y `3f22ce0` (integración).
+
+- **Mensajes:** `NETMSG_QUARK_CHALLENGE = 79` (73 bytes, servidor a cliente) y `NETMSG_QUARK_RESPONSE = 80` (307 bytes, cliente a servidor), de largo fijo.
+- **Servidor (`CGameServer`):** si la partida exige Quark (`RequireQuarkAnticheat`) y no es local, cada conexión nueva recibe un challenge y queda en espera. Se acepta solo si la respuesta llega en 10 s, responde a ese challenge, la firma es válida, el pid está protegido, BPF-LSM está activo y no es build de pruebas. El byte `quarkActive` del cliente deja de contar. Las reconexiones no se pueden responder antes de aceptarlas, así que cuentan solo si ese nombre ya pasó un challenge en este servidor.
+- **Estado por servidor (`rts/Net/QuarkAttestation.{h,cpp}`):** server id = SHA-256 de `RecoilEngine <ip>:<puerto>`, y para cada nombre la clave y el contador aceptados (TOFU dentro de la partida). Un nombre no puede responder después desde otra máquina ni repetir un reporte viejo.
+- **Cliente (`CPreGame`):** responde con `quark_sdk_attest()`. Bloquea unos segundos mientras el kernel responde. Si no puede, el servidor lo rechaza por tiempo. El challenge no se graba en la demo del cliente.
+- **Opción nueva:** `GAME\ModOptions\QuarkAllowTestingBuild` acepta builds de pruebas (laboratorio).
+- **CMake:** opción `QUARK_ATTEST_SERVER` (por defecto ON). En Linux con OpenSSL 3 compila el verificador en `engine-legacy`, `headless` y `dedicated`. Sin OpenSSL 3 el servidor avisa y vuelve a confiar en el byte del cliente. La imagen de build Ubuntu 18.04 de `docker-build-v2` no trae OpenSSL 3, así que esos builds hoy caen en ese modo.
+
+Verificado en el contenedor del agente: chequeo de sintaxis de los archivos tocados con y sin el verificador, el bloque de CMake encuentra OpenSSL 3.0.13 y compila `quark_server.c`, y una prueba local de `CServerAttestation` con respuestas firmadas con claves en memoria (14/14: acepta la honesta y rechaza replay, contador viejo, otra máquina con el mismo nombre, sin BPF-LSM, build de pruebas sin la opción, pid no protegido, flags alterados y largo incorrecto).
+
 ## Qué falta
 
 - Compilar y cargar el módulo con el comando 4 (en el contenedor no había headers de kernel) y correr los pasos de la VM.
-- Integrar en RecoilEngine: mensajes nuevos de challenge y respuesta antes de `GameData`, verificación en `CGameServer` y la copia de la SDK del motor. Necesita acceso de escritura al fork.
-- Persistencia de claves por cuenta en el servidor real (la demo usa un archivo de texto).
+- Compilar el motor completo y probar una partida en red con `RequireQuarkAnticheat=1` en la VM (cliente con Quark, cliente sin Quark, cliente con build de pruebas).
+- Decidir cómo tener OpenSSL 3 en la imagen de build del motor (o compilar el servidor fuera de esa imagen).
+- La copia de `quark_sdk.c` se lista para todas las plataformas en `rts/System/CMakeLists.txt` desde `f541eae`, sin guarda de Linux; el build de Windows probablemente no compila. Es previo a este cambio.
+- Persistencia de claves por cuenta: en el motor dura lo que dura el servidor. Le corresponde al lobby o al autohost, que pueden leer el key id que el servidor escribe en el log.
 - Paso 2: TPM (EK, AK, quote de PCRs), I+D.
