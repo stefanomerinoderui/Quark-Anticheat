@@ -25,7 +25,8 @@ def git(*a):
 EVIDENCE = {VAULT + p for p in (
     '03-Testing/Capture-findings-2026-08-29.md', '03-Testing/Claims-Ledger.md',
     '03-Testing/Test-Status.md', '06-Cycles/Cycle-Log.md', '05-Meta/Process-Recommendation.md',
-    '05-Meta/Append-Only-Standard.md', '05-Meta/Working-Guidelines.md')}
+    '05-Meta/Append-Only-Standard.md', '05-Meta/Working-Guidelines.md',
+    '06-Cycles/Registro-Decisiones-2026-12-14.md')}
 
 def covered(path):
     return path in EVIDENCE

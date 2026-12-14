@@ -27,6 +27,9 @@ Anticheat nativo de nivel kernel (Ring 0) para GNU/Linux. PIF de Ingeniería en 
 ## Documentos técnicos y de proyecto
 [[README-del-repo]] · [[Contexto-del-proyecto]] · [[Informe-PIF-Avance]] · [[Funcionamiento-del-codigo]] · [[Log-messages]] · [[VM-test-environment]] · [[Capture-findings-2026-08-29]]
 
+## Documentos del 2026-12-14
+[[Registro-Decisiones-2026-12-14]] · [[Relato-Kernel-Recompilado]] · [[EACv2-vs-Quark]] · [[Challenge-Response-Diseno]] · [[Encuesta-Reddit]] · [[Cuenta-X]]
+
 > **Este vault es la fuente de verdad.** `docs/*.md` son stubs que apuntan aquí. Excepciones (`status: snapshot`): README y informe PIF de la raíz. Ver [[Vault-Guide]].
 
 

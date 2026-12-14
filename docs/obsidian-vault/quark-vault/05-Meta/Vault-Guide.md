@@ -23,6 +23,8 @@ El vault está en `docs/obsidian-vault/quark-vault` dentro del repo → se compa
 ## Fuente de verdad
 **El vault es canónico.** Los `docs/*.md` son stubs que apuntan al vault: editar siempre allí. Excepciones, ambas de cara al exterior: `README.md` de la raíz (portada de GitHub) y el informe PIF de la raíz (entregable); sus copias en el vault tienen `status: snapshot`.
 
+**El repo es la fuente de verdad (Gabriel, 2026-12-14).** Ningún documento generado con agentes (Claude Docs, chats, notas de trabajo) queda solo fuera del repo: entra al vault en Markdown, con fecha y origen, y desde ahí la versión vigente es la del repo. Regla completa en `AGENTS.md`; decisión en [[Registro-Decisiones-2026-12-14]].
+
 ## Convenciones
 - Nombres de archivo sin espacios, `Kebab-Case`; una idea por nota; enlaces `[[wikilink]]`.
 - Frontmatter mínimo: `title`, `tags`, `source` (si es derivada). Tarjetas: ver `Templates/Card`.

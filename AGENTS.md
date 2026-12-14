@@ -12,6 +12,14 @@ Reglas rápidas:
 - Leer el estado de `origin/Dev` (`git fetch`) antes de describir qué hace el código; la rama local puede estar atrasada.
 - Firmar entradas como `agent:<modelo>`; fechas reales, nunca retroactivas.
 
+## El repo es la fuente de verdad (regla de Gabriel, 2026-12-14)
+> «el repo es la fuente de verdad. nada de los documentos que generemos acá puede quedar sólo acá sin estar al repo porque el repo nos da trazabilidad de manera barata y una única fuente de conocimiento para alinearme a mi stefano y nuestros agentes llm» (Gabriel, 2026-12-14)
+
+- Todo documento generado con un agente (Claude Docs, artefactos, chats, notas de trabajo, parches) termina en el repo, en el vault y en Markdown. Un documento que existe solo fuera del repo no cuenta como hecho.
+- Cada nota lleva fecha y origen: dónde se generó, con qué herramienta, a pedido de quién, y el enlace al original si lo hay. Desde que entra al repo, la versión vigente es la del repo.
+- Se sube en una rama corta desde `main` y entra por PR (ver `docs/obsidian-vault/quark-vault/06-Cycles/Registro-Decisiones-2026-12-14.md`; la práctica de ramas está pendiente de acuerdo con Stefano).
+- La sesión que genera el documento también deja su entrada en `06-Cycles/AI-Prompt-Log.md`.
+
 ## Requisito de entrega: TODOS los capítulos deben estar desarrollados
 Fuente: `docs/RR-97-23-Reglamento-de-Proyecto-Integrador-Final.md` (Art. 22 y Art. 24) y exigencia explícita de la cátedra (2026-11-14): sin **todos** los capítulos completados no se habilita la defensa.
 
