@@ -8,7 +8,7 @@ source: tooling/informe/pif-review-harness/pif-review-harness/entregas/quark-ant
 
 # Respuesta a la devolución de la reentrega 1
 
-Estado de cada observación al 2026-12-14, después de los cambios de ese día en [[Informe-PIF-Avance]]. Armado por `agent:claude` (Claude, de Anthropic, a través de Claude Duet). Esta nota se edita a medida que se cierran observaciones; el registro de lo decidido está en [[Registro-Decisiones-2026-12-14]] y el uso de IA, en [[AI-Prompt-Log]].
+Estado de cada observación al 2026-12-14, después de los cambios de ese día en [[Informe-PIF-Avance]]. Armado por `agent:claude` (Claude, de Anthropic, a través de Claude Duet). La matriz de respuesta completa, una fila por observación con cambio, ubicación, evidencia, responsable y uso de IA, está junto a los informes del harness: `tooling/informe/pif-review-harness/pif-review-harness/entregas/quark-anticheat/informes/REENTREGA-1_matriz_respuesta.md` (y `FINAL_matriz_respuesta.md` para la primera pasada). Esta nota se edita a medida que se cierran observaciones; el registro de lo decidido está en [[Registro-Decisiones-2026-12-14]] y el uso de IA, en [[AI-Prompt-Log]].
 
 | Observación | Qué se hizo | Dónde | Qué falta y quién | Uso de IA |
 | --- | --- | --- | --- | --- |
